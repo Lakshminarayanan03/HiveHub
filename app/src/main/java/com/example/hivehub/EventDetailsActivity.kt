@@ -46,6 +46,12 @@ class EventDetailsActivity : AppCompatActivity() {
             finish()
         }
         
+        // Settings button - Temporarily commented out for build
+        // binding.btnSettings.setOnClickListener {
+        //     val intent = Intent(this, SettingsActivity::class.java)
+        //     startActivity(intent)
+        // }
+        
         // Bookmark button
         binding.btnBookmark.setOnClickListener {
             Toast.makeText(this, "Event bookmarked", Toast.LENGTH_SHORT).show()

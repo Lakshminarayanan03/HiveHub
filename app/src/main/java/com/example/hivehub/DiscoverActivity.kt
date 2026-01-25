@@ -24,6 +24,12 @@ class DiscoverActivity : AppCompatActivity() {
             finish()
         }
         
+        // Settings button - Temporarily commented out for build
+        // binding.btnSettings.setOnClickListener {
+        //     val intent = Intent(this, SettingsActivity::class.java)
+        //     startActivity(intent)
+        // }
+        
         // Filter button
         binding.btnFilter.setOnClickListener {
             Toast.makeText(this, "Filter clicked", Toast.LENGTH_SHORT).show()
@@ -77,15 +83,18 @@ class DiscoverActivity : AppCompatActivity() {
         }
         
         binding.navMyEvents.setOnClickListener {
-            Toast.makeText(this, "My Events clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, MyEventsActivity::class.java)
+            startActivity(intent)
         }
         
         binding.navNetwork.setOnClickListener {
-            Toast.makeText(this, "Network clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, NetworkActivity::class.java)
+            startActivity(intent)
         }
         
         binding.navProfile.setOnClickListener {
-            Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, ProfileActivity::class.java)
+            startActivity(intent)
         }
         
         // Event View Details buttons

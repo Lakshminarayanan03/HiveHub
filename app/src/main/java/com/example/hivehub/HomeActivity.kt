@@ -21,7 +21,8 @@ class HomeActivity : AppCompatActivity() {
     private fun setupClickListeners() {
         // Top bar actions
         binding.ivSettings.setOnClickListener {
-            Toast.makeText(this, "Settings clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, SettingsActivity::class.java)
+            startActivity(intent)
         }
         
         binding.ivNotifications.setOnClickListener {
@@ -39,7 +40,8 @@ class HomeActivity : AppCompatActivity() {
         }
         
         binding.cvMyEvents.setOnClickListener {
-            Toast.makeText(this, "My Events clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, MyEventsActivity::class.java)
+            startActivity(intent)
         }
         
         binding.cvConnect.setOnClickListener {
@@ -48,7 +50,8 @@ class HomeActivity : AppCompatActivity() {
         
         // Explore more sections
         binding.llNetworking.setOnClickListener {
-            Toast.makeText(this, "Networking clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, NetworkActivity::class.java)
+            startActivity(intent)
         }
         
         binding.llLostFound.setOnClickListener {
@@ -70,15 +73,18 @@ class HomeActivity : AppCompatActivity() {
         }
         
         binding.navMyEvents.setOnClickListener {
-            Toast.makeText(this, "My Events clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, MyEventsActivity::class.java)
+            startActivity(intent)
         }
         
         binding.navNetwork.setOnClickListener {
-            Toast.makeText(this, "Network clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, NetworkActivity::class.java)
+            startActivity(intent)
         }
         
         binding.navProfile.setOnClickListener {
-            Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, ProfileActivity::class.java)
+            startActivity(intent)
         }
     }
 }

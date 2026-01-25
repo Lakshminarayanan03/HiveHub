@@ -75,10 +75,10 @@ class LoginActivity : AppCompatActivity() {
     private fun performLogin() {
         Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
         
-        // Navigate to HomeActivity - TEMPORARILY DISABLED
-        // val intent = Intent(this, HomeActivity::class.java)
-        // startActivity(intent)
-        // finish()
+        // Navigate to HomeActivity
+        val intent = Intent(this, HomeActivity::class.java)
+        startActivity(intent)
+        finish()
     }
     
     private fun selectLoginTab() {

@@ -37,6 +37,26 @@
             android:name=".RegistrationConfirmedActivity"
             android:exported="false" />
         
+        <activity
+            android:name=".MyEventsActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".NetworkActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".HelpSupportActivity"
+            android:exported="false" />
+        
     </application>
 
 </manifest>

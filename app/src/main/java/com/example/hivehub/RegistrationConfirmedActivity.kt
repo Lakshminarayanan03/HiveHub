@@ -35,6 +35,12 @@ class RegistrationConfirmedActivity : AppCompatActivity() {
             finish()
         }
         
+        // Settings button - Temporarily commented out for build
+        // binding.btnSettings.setOnClickListener {
+        //     val intent = Intent(this, SettingsActivity::class.java)
+        //     startActivity(intent)
+        // }
+        
         // Add to Calendar button
         binding.btnAddToCalendar.setOnClickListener {
             Toast.makeText(this, "Event added to calendar!", Toast.LENGTH_SHORT).show()
