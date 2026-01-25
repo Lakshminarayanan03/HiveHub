@@ -12,8 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.HiveHub">
         
+        <!-- Auth Activities -->
         <activity
-            android:name=".LoginActivity"
+            android:name=".auth.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -22,39 +23,50 @@
         </activity>
         
         <activity
-            android:name=".HomeActivity"
+            android:name=".auth.RegistrationConfirmedActivity"
+            android:exported="false" />
+        
+        <!-- Student Activities -->
+        <activity
+            android:name=".student.HomeActivity"
             android:exported="false" />
         
         <activity
-            android:name=".DiscoverActivity"
+            android:name=".student.DiscoverActivity"
             android:exported="false" />
         
         <activity
-            android:name=".EventDetailsActivity"
+            android:name=".student.EventDetailsActivity"
             android:exported="false" />
         
         <activity
-            android:name=".RegistrationConfirmedActivity"
+            android:name=".student.MyEventsActivity"
             android:exported="false" />
         
         <activity
-            android:name=".MyEventsActivity"
+            android:name=".student.NetworkActivity"
             android:exported="false" />
         
         <activity
-            android:name=".NetworkActivity"
+            android:name=".student.ProfileActivity"
             android:exported="false" />
         
         <activity
-            android:name=".ProfileActivity"
+            android:name=".student.SettingsActivity"
             android:exported="false" />
         
         <activity
-            android:name=".SettingsActivity"
+            android:name=".student.HelpSupportActivity"
             android:exported="false" />
         
+        <!-- Organizer Activities -->
         <activity
-            android:name=".HelpSupportActivity"
+            android:name=".organizer.OrganizerHomeActivity"
+            android:exported="false" />
+        
+        <!-- Admin Activities -->
+        <activity
+            android:name=".admin.AdminHomeActivity"
             android:exported="false" />
         
     </application>

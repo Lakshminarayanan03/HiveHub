@@ -1,8 +1,9 @@
-package com.example.hivehub
+package com.example.hivehub.auth
 
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.hivehub.R
 import com.example.hivehub.databinding.ActivityRegistrationConfirmedBinding
 
 class RegistrationConfirmedActivity : AppCompatActivity() {

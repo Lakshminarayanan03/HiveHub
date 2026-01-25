@@ -1,9 +1,11 @@
-package com.example.hivehub
+package com.example.hivehub.student
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.hivehub.R
+import com.example.hivehub.auth.LoginActivity
 import com.example.hivehub.databinding.ActivityProfileBinding
 
 class ProfileActivity : AppCompatActivity() {
