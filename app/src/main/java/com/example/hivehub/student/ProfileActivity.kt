@@ -2,11 +2,13 @@ package com.example.hivehub.student
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.hivehub.R
-import com.example.hivehub.auth.LoginActivity
 import com.example.hivehub.databinding.ActivityProfileBinding
+import com.example.hivehub.R
+import com.example.hivehub.SettingsActivity
+import com.example.hivehub.auth.LoginActivity
 
 class ProfileActivity : AppCompatActivity() {
     
@@ -27,12 +29,16 @@ class ProfileActivity : AppCompatActivity() {
         }
         
         // Settings button
-        binding.btnSettings.setOnClickListener {
-            val intent = Intent(this, SettingsActivity::class.java)
-            startActivity(intent)
+        findViewById<TextView>(R.id.btnSettings).setOnClickListener {
+            try {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this, "Unable to open settings", Toast.LENGTH_SHORT).show()
+            }
         }
         
-        // Edit Profile button
+        // Edit Profile
         binding.btnEditProfile.setOnClickListener {
             Toast.makeText(this, "Edit Profile clicked", Toast.LENGTH_SHORT).show()
         }
@@ -46,22 +52,22 @@ class ProfileActivity : AppCompatActivity() {
             Toast.makeText(this, "Activity Status settings", Toast.LENGTH_SHORT).show()
         }
         
-        // Security Settings
+        // Security
         binding.llChangePassword.setOnClickListener {
-            Toast.makeText(this, "Change Password", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Change Password clicked", Toast.LENGTH_SHORT).show()
         }
         
         binding.llTwoFactor.setOnClickListener {
-            Toast.makeText(this, "Two-Factor Authentication", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Two-Factor Authentication clicked", Toast.LENGTH_SHORT).show()
         }
         
         // Account Actions
         binding.llFeedbackSupport.setOnClickListener {
-            Toast.makeText(this, "Feedback & Support", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Feedback & Support clicked", Toast.LENGTH_SHORT).show()
         }
         
         binding.llLogout.setOnClickListener {
-            showLogoutDialog()
+            performLogout()
         }
         
         // Bottom navigation
@@ -74,32 +80,27 @@ class ProfileActivity : AppCompatActivity() {
         binding.navDiscover.setOnClickListener {
             val intent = Intent(this, DiscoverActivity::class.java)
             startActivity(intent)
-            finish()
         }
         
         binding.navMyEvents.setOnClickListener {
             val intent = Intent(this, MyEventsActivity::class.java)
             startActivity(intent)
-            finish()
         }
         
         binding.navNetwork.setOnClickListener {
             val intent = Intent(this, NetworkActivity::class.java)
             startActivity(intent)
-            finish()
         }
         
         binding.navProfile.setOnClickListener {
-            // Already on Profile page
             Toast.makeText(this, "Already on Profile", Toast.LENGTH_SHORT).show()
         }
     }
     
-    private fun showLogoutDialog() {
-        // In a real app, you would show a confirmation dialog
+    private fun performLogout() {
         Toast.makeText(this, "Logging out...", Toast.LENGTH_SHORT).show()
         
-        // Navigate back to login
+        // Navigate back to LoginActivity and clear the activity stack
         val intent = Intent(this, LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)

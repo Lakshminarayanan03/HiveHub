@@ -1,9 +1,11 @@
 package com.example.hivehub.admin
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.hivehub.databinding.ActivityAdminHomeBinding
+import com.example.hivehub.SettingsActivity
 
 class AdminHomeActivity : AppCompatActivity() {
     
@@ -14,47 +16,46 @@ class AdminHomeActivity : AppCompatActivity() {
         binding = ActivityAdminHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         
+        Toast.makeText(this, "Welcome Admin!", Toast.LENGTH_SHORT).show()
+        
         setupClickListeners()
     }
     
     private fun setupClickListeners() {
         // Top bar
         binding.ivNotifications.setOnClickListener {
-            Toast.makeText(this, "Notifications clicked", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Admin notifications", Toast.LENGTH_SHORT).show()
         }
         
-        // Activity Stream Items
-        binding.activity1.setOnClickListener {
-            Toast.makeText(this, "User registration activity details", Toast.LENGTH_SHORT).show()
+        binding.ivSettings.setOnClickListener {
+            Toast.makeText(this, "Opening Admin Settings", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, AdminSettingsActivity::class.java)
+            startActivity(intent)
         }
         
-        binding.activity2.setOnClickListener {
-            Toast.makeText(this, "Event approval activity details", Toast.LENGTH_SHORT).show()
+        // Quick Actions
+        binding.cvManageColleges.setOnClickListener {
+            Toast.makeText(this, "Navigating to College Management", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, CollegeManagementActivity::class.java)
+            startActivity(intent)
         }
         
-        binding.activity3.setOnClickListener {
-            Toast.makeText(this, "New college added activity details", Toast.LENGTH_SHORT).show()
+        binding.cvSystemReports.setOnClickListener {
+            Toast.makeText(this, "Navigating to Reports", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, AdminReportsActivity::class.java)
+            startActivity(intent)
         }
         
-        binding.activity4.setOnClickListener {
-            Toast.makeText(this, "User permissions update details", Toast.LENGTH_SHORT).show()
+        binding.cvUserManagement.setOnClickListener {
+            Toast.makeText(this, "Navigating to User Management", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, AdminUserManagementActivity::class.java)
+            startActivity(intent)
         }
         
-        binding.activity5.setOnClickListener {
-            Toast.makeText(this, "Report generation details", Toast.LENGTH_SHORT).show()
-        }
-        
-        // System Alerts
-        binding.alert1.setOnClickListener {
-            Toast.makeText(this, "Server health alert - View details", Toast.LENGTH_SHORT).show()
-        }
-        
-        binding.alert2.setOnClickListener {
-            Toast.makeText(this, "Maintenance notification details", Toast.LENGTH_SHORT).show()
-        }
-        
-        binding.alert3.setOnClickListener {
-            Toast.makeText(this, "Database error details", Toast.LENGTH_SHORT).show()
+        binding.cvEventOversight.setOnClickListener {
+            Toast.makeText(this, "Navigating to Event Oversight", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, AdminEventOversightActivity::class.java)
+            startActivity(intent)
         }
         
         // Bottom Navigation
@@ -62,20 +63,28 @@ class AdminHomeActivity : AppCompatActivity() {
             Toast.makeText(this, "Already on Dashboard", Toast.LENGTH_SHORT).show()
         }
         
-        binding.navEvents.setOnClickListener {
-            Toast.makeText(this, "Events - Coming soon", Toast.LENGTH_SHORT).show()
+        binding.navColleges.setOnClickListener {
+            Toast.makeText(this, "Navigating to Colleges", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, CollegeManagementActivity::class.java)
+            startActivity(intent)
         }
         
         binding.navUsers.setOnClickListener {
-            Toast.makeText(this, "Users - Coming soon", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Navigating to Users", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, AdminUserManagementActivity::class.java)
+            startActivity(intent)
         }
         
-        binding.navStats.setOnClickListener {
-            Toast.makeText(this, "Stats - Coming soon", Toast.LENGTH_SHORT).show()
+        binding.navEvents.setOnClickListener {
+            Toast.makeText(this, "Navigating to Events", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, AdminEventOversightActivity::class.java)
+            startActivity(intent)
         }
         
         binding.navReports.setOnClickListener {
-            Toast.makeText(this, "Reports - Coming soon", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Navigating to Reports", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, AdminReportsActivity::class.java)
+            startActivity(intent)
         }
     }
 }

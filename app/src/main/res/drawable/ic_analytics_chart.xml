@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="80dp"
+    android:viewportWidth="100"
+    android:viewportHeight="80">
+    
+    <!-- Background -->
+    <path
+        android:fillColor="#F3E5F5"
+        android:pathData="M0,0h100v80h-100z" />
+    
+    <!-- Chart background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10,10h80v60h-80z" />
+    
+    <!-- Chart bars -->
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M20,50h8v15h-8z" />
+    <path
+        android:fillColor="#673AB7"
+        android:pathData="M32,45h8v20h-8z" />
+    <path
+        android:fillColor="#3F51B5"
+        android:pathData="M44,40h8v25h-8z" />
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M56,35h8v30h-8z" />
+    <path
+        android:fillColor="#00BCD4"
+        android:pathData="M68,42h8v23h-8z" />
+    
+    <!-- Chart line -->
+    <path
+        android:fillColor="#FF5722"
+        android:strokeWidth="2"
+        android:pathData="M20,30l12,5l12,-8l12,3l12,-5"
+        android:fillType="nonZero" />
+    
+    <!-- Data points -->
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M20,30m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M32,35m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M44,27m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M56,30m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M68,25m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+</vector>

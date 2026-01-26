@@ -3,11 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_white">
+    android:background="@color/light_gray">
 
     <!-- Main Content ScrollView -->
     <ScrollView
-        android:id="@+id/scrollContent"
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/bottomNavigation"
@@ -16,8 +16,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="vertical">
 
             <!-- Top Bar -->
             <LinearLayout
@@ -25,73 +24,113 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="24dp">
+                android:padding="16dp"
+                android:background="@color/primary_blue">
 
-                <!-- App Logo/Icon -->
-                <TextView
+                <!-- Admin Dashboard Image -->
+                <ImageView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:text="H"
-                    android:textSize="24sp"
+                    android:src="@drawable/ic_admin_dashboard"
+                    android:layout_marginEnd="12dp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Admin Dashboard"
+                    android:textSize="20sp"
                     android:textStyle="bold"
                     android:textColor="@color/white"
-                    android:background="@color/primary_blue"
-                    android:gravity="center" />
+                    android:gravity="start" />
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
-
-                <!-- Notification Icon -->
-                <ImageView
+                <TextView
                     android:id="@+id/ivNotifications"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔔"
+                    android:textSize="20sp"
+                    android:clickable="true"
+                    android:padding="8dp" />
+
+                <ImageView
+                    android:id="@+id/ivSettings"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@android:drawable/ic_popup_reminder"
-                    android:contentDescription="Notifications" />
+                    android:src="@drawable/ic_settings"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:layout_marginStart="8dp"
+                    app:tint="@color/white" />
 
             </LinearLayout>
 
-            <!-- Dashboard Title -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Admin Dashboard"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginBottom="24dp" />
-
-            <!-- Overview Cards Grid -->
+            <!-- Welcome Section -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:layout_marginBottom="24dp">
+                android:padding="16dp"
+                android:background="@color/white">
 
-                <!-- First Row -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Welcome back, Admin!"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Manage your platform and oversee all activities"
+                    android:textSize="14sp"
+                    android:textColor="@color/medium_gray" />
+
+            </LinearLayout>
+
+            <!-- System Overview Cards -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="System Overview"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Stats Row 1 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:layout_marginBottom="12dp">
 
-                    <!-- Total Users Card -->
+                    <!-- Total Users -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
                         app:cardCornerRadius="12dp"
-                        app:cardElevation="2dp"
-                        app:cardBackgroundColor="@color/light_gray">
+                        app:cardElevation="4dp"
+                        android:backgroundTint="@color/white">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="16dp"
+                            android:gravity="center">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -103,38 +142,39 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="12,450"
-                                android:textSize="28sp"
+                                android:text="2,847"
+                                android:textSize="20sp"
                                 android:textStyle="bold"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
+                                android:textColor="@color/primary_blue" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Total Users"
                                 android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
+                                android:textColor="@color/medium_gray"
+                                android:gravity="center" />
 
                         </LinearLayout>
 
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Active Events Card -->
+                    <!-- Active Events -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="6dp"
                         app:cardCornerRadius="12dp"
-                        app:cardElevation="2dp"
-                        app:cardBackgroundColor="@color/light_gray">
+                        app:cardElevation="4dp"
+                        android:backgroundTint="@color/white">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="16dp"
+                            android:gravity="center">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -146,18 +186,18 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="348"
-                                android:textSize="28sp"
+                                android:text="156"
+                                android:textSize="20sp"
                                 android:textStyle="bold"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
+                                android:textColor="@color/primary_blue" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Active Events"
                                 android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
+                                android:textColor="@color/medium_gray"
+                                android:gravity="center" />
 
                         </LinearLayout>
 
@@ -165,93 +205,96 @@
 
                 </LinearLayout>
 
-                <!-- Second Row -->
+                <!-- Stats Row 2 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
 
-                    <!-- Total Revenue Card -->
+                    <!-- Registered Colleges -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
                         app:cardCornerRadius="12dp"
-                        app:cardElevation="2dp"
-                        app:cardBackgroundColor="@color/light_gray">
+                        app:cardElevation="4dp"
+                        android:backgroundTint="@color/white">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="16dp"
+                            android:gravity="center">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="📈"
+                                android:text="🏫"
                                 android:textSize="24sp"
                                 android:layout_marginBottom="8dp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="$250k+"
-                                android:textSize="24sp"
+                                android:text="42"
+                                android:textSize="20sp"
                                 android:textStyle="bold"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
+                                android:textColor="@color/primary_blue" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Total Revenue"
+                                android:text="Colleges"
                                 android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
+                                android:textColor="@color/medium_gray"
+                                android:gravity="center" />
 
                         </LinearLayout>
 
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Affiliated Colleges Card -->
+                    <!-- Total Revenue -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="6dp"
                         app:cardCornerRadius="12dp"
-                        app:cardElevation="2dp"
-                        app:cardBackgroundColor="@color/light_gray">
+                        app:cardElevation="4dp"
+                        android:backgroundTint="@color/white">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="16dp"
+                            android:gravity="center">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="🏛️"
+                                android:text="💰"
                                 android:textSize="24sp"
                                 android:layout_marginBottom="8dp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="25"
-                                android:textSize="28sp"
+                                android:text="€89.2K"
+                                android:textSize="20sp"
                                 android:textStyle="bold"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
+                                android:textColor="@color/primary_blue" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Affiliated Colleges"
+                                android:text="Revenue"
                                 android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
+                                android:textColor="@color/medium_gray"
+                                android:gravity="center" />
 
                         </LinearLayout>
 
@@ -261,414 +304,339 @@
 
             </LinearLayout>
 
-            <!-- Live Activity Stream Title -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Live Activity Stream"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginBottom="16dp" />
-
-            <!-- Activity Stream List -->
+            <!-- Quick Actions -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:layout_marginBottom="24dp">
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="16dp">
 
-                <!-- Activity 1 -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Quick Actions"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Actions Row 1 -->
                 <LinearLayout
-                    android:id="@+id/activity1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="12dp"
-                    android:background="@color/light_gray"
-                    android:layout_marginBottom="8dp"
-                    android:clickable="true"
-                    android:focusable="true">
+                    android:layout_marginBottom="12dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="👤"
-                        android:textSize="20sp"
-                        android:layout_marginEnd="12dp" />
-
-                    <LinearLayout
+                    <!-- Manage Colleges -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cvManageColleges"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_marginEnd="6dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:backgroundTint="@color/white"
+                        android:clickable="true">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="User John Doe registered for Event A."
-                            android:textSize="14sp"
-                            android:textColor="@color/black" />
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:gravity="center">
 
-                    </LinearLayout>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🏫"
+                                android:textSize="32sp"
+                                android:layout_marginBottom="8dp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Manage Colleges"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"
+                                android:gravity="center" />
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- System Reports -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cvSystemReports"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="just now"
-                        android:textSize="12sp"
-                        android:textColor="@color/medium_gray"
-                        android:layout_gravity="center_vertical" />
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:backgroundTint="@color/white"
+                        android:clickable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:gravity="center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="📊"
+                                android:textSize="32sp"
+                                android:layout_marginBottom="8dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="System Reports"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"
+                                android:gravity="center" />
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
 
                 </LinearLayout>
 
-                <!-- Activity 2 -->
+                <!-- Actions Row 2 -->
                 <LinearLayout
-                    android:id="@+id/activity2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:padding="12dp"
-                    android:background="@color/light_gray"
-                    android:layout_marginBottom="8dp"
-                    android:clickable="true"
-                    android:focusable="true">
+                    android:orientation="horizontal">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="👁️"
-                        android:textSize="20sp"
-                        android:layout_marginEnd="12dp" />
-
-                    <LinearLayout
+                    <!-- User Management -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cvUserManagement"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_marginEnd="6dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:backgroundTint="@color/white"
+                        android:clickable="true">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Event &quot;Tech Summit 2024&quot; approved."
-                            android:textSize="14sp"
-                            android:textColor="@color/black" />
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:gravity="center">
 
-                    </LinearLayout>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="👥"
+                                android:textSize="32sp"
+                                android:layout_marginBottom="8dp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="5 mins ago"
-                        android:textSize="12sp"
-                        android:textColor="@color/medium_gray"
-                        android:layout_gravity="center_vertical" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="User Management"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"
+                                android:gravity="center" />
 
-                </LinearLayout>
+                        </LinearLayout>
 
-                <!-- Activity 3 -->
-                <LinearLayout
-                    android:id="@+id/activity3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:padding="12dp"
-                    android:background="@color/light_gray"
-                    android:layout_marginBottom="8dp"
-                    android:clickable="true"
-                    android:focusable="true">
+                    </androidx.cardview.widget.CardView>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="🏛️"
-                        android:textSize="20sp"
-                        android:layout_marginEnd="12dp" />
-
-                    <LinearLayout
+                    <!-- Event Oversight -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cvEventOversight"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_marginStart="6dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:backgroundTint="@color/white"
+                        android:clickable="true">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="New College &quot;Centennial University&quot; added."
-                            android:textSize="14sp"
-                            android:textColor="@color/black" />
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:gravity="center">
 
-                    </LinearLayout>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="👁️"
+                                android:textSize="32sp"
+                                android:layout_marginBottom="8dp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1 hour ago"
-                        android:textSize="12sp"
-                        android:textColor="@color/medium_gray"
-                        android:layout_gravity="center_vertical" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Event Oversight"
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black"
+                                android:gravity="center" />
 
-                </LinearLayout>
+                        </LinearLayout>
 
-                <!-- Activity 4 -->
-                <LinearLayout
-                    android:id="@+id/activity4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:padding="12dp"
-                    android:background="@color/light_gray"
-                    android:layout_marginBottom="8dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="👤"
-                        android:textSize="20sp"
-                        android:layout_marginEnd="12dp" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Admin Jane Smith updated user permissions."
-                            android:textSize="14sp"
-                            android:textColor="@color/black" />
-
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="3 hours ago"
-                        android:textSize="12sp"
-                        android:textColor="@color/medium_gray"
-                        android:layout_gravity="center_vertical" />
-
-                </LinearLayout>
-
-                <!-- Activity 5 -->
-                <LinearLayout
-                    android:id="@+id/activity5"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:padding="12dp"
-                    android:background="@color/light_gray"
-                    android:layout_marginBottom="8dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="📊"
-                        android:textSize="20sp"
-                        android:layout_marginEnd="12dp" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="New report generated: Q3 Revenue."
-                            android:textSize="14sp"
-                            android:textColor="@color/black" />
-
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Yesterday"
-                        android:textSize="12sp"
-                        android:textColor="@color/medium_gray"
-                        android:layout_gravity="center_vertical" />
+                    </androidx.cardview.widget.CardView>
 
                 </LinearLayout>
 
             </LinearLayout>
 
-            <!-- System Status Alerts Title -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="System Status Alerts"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginBottom="16dp" />
-
-            <!-- Alerts List -->
+            <!-- Recent Activity -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:layout_marginBottom="16dp">
+                android:padding="16dp">
 
-                <!-- Alert 1 - Warning -->
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/alert1"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Recent Activity"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Activity Item 1 -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    app:cardCornerRadius="8dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFEBEE"
-                    android:clickable="true"
-                    android:focusable="true">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:background="@color/white"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🏫"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="12dp" />
 
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="⚠️"
-                            android:textSize="20sp"
-                            android:layout_marginEnd="12dp" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Server health degraded: high CPU usage."
-                                android:textSize="14sp"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="2 hours ago"
-                                android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-
-                <!-- Alert 2 - Info -->
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/alert2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    app:cardCornerRadius="8dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#E3F2FD"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
+                            android:text="New college registered: MIT University"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="ℹ️"
-                            android:textSize="20sp"
-                            android:layout_marginEnd="12dp" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Scheduled maintenance notification sent to users."
-                                android:textSize="14sp"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="4 hours ago"
-                                android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
-
-                        </LinearLayout>
+                            android:text="2 hours ago"
+                            android:textSize="12sp"
+                            android:textColor="@color/medium_gray" />
 
                     </LinearLayout>
 
-                </androidx.cardview.widget.CardView>
+                </LinearLayout>
 
-                <!-- Alert 3 - Warning -->
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/alert3"
+                <!-- Activity Item 2 -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    app:cardCornerRadius="8dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="#FFEBEE"
-                    android:clickable="true"
-                    android:focusable="true">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:background="@color/white"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚠️"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="12dp" />
 
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="⚠️"
-                            android:textSize="20sp"
-                            android:layout_marginEnd="12dp" />
+                            android:text="Event flagged for review: Tech Conference 2024"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                        <TextView
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Database connection error for event management module."
-                                android:textSize="14sp"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Yesterday"
-                                android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
-
-                        </LinearLayout>
+                            android:text="5 hours ago"
+                            android:textSize="12sp"
+                            android:textColor="@color/medium_gray" />
 
                     </LinearLayout>
 
-                </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- Activity Item 3 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:background="@color/white"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="👤"
+                        android:textSize="20sp"
+                        android:layout_marginEnd="12dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="User account suspended: john.doe@example.com"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="1 day ago"
+                            android:textSize="12sp"
+                            android:textColor="@color/medium_gray" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -680,24 +648,20 @@
     <LinearLayout
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="80dp"
+        android:layout_alignParentBottom="true"
         android:orientation="horizontal"
         android:background="@color/white"
-        android:elevation="8dp"
-        android:padding="8dp"
-        android:layout_alignParentBottom="true">
+        android:elevation="8dp">
 
-        <!-- Dashboard Tab -->
         <LinearLayout
             android:id="@+id/navDashboard"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
             android:gravity="center"
-            android:padding="8dp"
-            android:clickable="true"
-            android:focusable="true">
+            android:clickable="true">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -709,51 +673,43 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Dashboard"
-                android:textSize="10sp"
-                android:textColor="@color/primary_blue"
-                android:layout_marginTop="4dp" />
+                android:textSize="12sp"
+                android:textColor="@color/primary_blue" />
 
         </LinearLayout>
 
-        <!-- Events Tab -->
         <LinearLayout
-            android:id="@+id/navEvents"
+            android:id="@+id/navColleges"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
             android:gravity="center"
-            android:padding="8dp"
-            android:clickable="true"
-            android:focusable="true">
+            android:clickable="true">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📅"
+                android:text="🏫"
                 android:textSize="20sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Events"
-                android:textSize="10sp"
-                android:textColor="@color/medium_gray"
-                android:layout_marginTop="4dp" />
+                android:text="Colleges"
+                android:textSize="12sp"
+                android:textColor="@color/medium_gray" />
 
         </LinearLayout>
 
-        <!-- Users Tab -->
         <LinearLayout
             android:id="@+id/navUsers"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
             android:gravity="center"
-            android:padding="8dp"
-            android:clickable="true"
-            android:focusable="true">
+            android:clickable="true">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -765,23 +721,19 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Users"
-                android:textSize="10sp"
-                android:textColor="@color/medium_gray"
-                android:layout_marginTop="4dp" />
+                android:textSize="12sp"
+                android:textColor="@color/medium_gray" />
 
         </LinearLayout>
 
-        <!-- Stats Tab -->
         <LinearLayout
-            android:id="@+id/navStats"
+            android:id="@+id/navEvents"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
             android:gravity="center"
-            android:padding="8dp"
-            android:clickable="true"
-            android:focusable="true">
+            android:clickable="true">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -792,24 +744,20 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Stats"
-                android:textSize="10sp"
-                android:textColor="@color/medium_gray"
-                android:layout_marginTop="4dp" />
+                android:text="Events"
+                android:textSize="12sp"
+                android:textColor="@color/medium_gray" />
 
         </LinearLayout>
 
-        <!-- Reports Tab -->
         <LinearLayout
             android:id="@+id/navReports"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:orientation="vertical"
             android:gravity="center"
-            android:padding="8dp"
-            android:clickable="true"
-            android:focusable="true">
+            android:clickable="true">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -821,9 +769,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Reports"
-                android:textSize="10sp"
-                android:textColor="@color/medium_gray"
-                android:layout_marginTop="4dp" />
+                android:textSize="12sp"
+                android:textColor="@color/medium_gray" />
 
         </LinearLayout>
 

@@ -12,7 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.HiveHub">
         
-        <!-- Auth Activities -->
         <activity
             android:name=".auth.LoginActivity"
             android:exported="true">
@@ -23,11 +22,6 @@
         </activity>
         
         <activity
-            android:name=".auth.RegistrationConfirmedActivity"
-            android:exported="false" />
-        
-        <!-- Student Activities -->
-        <activity
             android:name=".student.HomeActivity"
             android:exported="false" />
         
@@ -37,6 +31,10 @@
         
         <activity
             android:name=".student.EventDetailsActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".student.RegistrationConfirmedActivity"
             android:exported="false" />
         
         <activity
@@ -52,21 +50,51 @@
             android:exported="false" />
         
         <activity
-            android:name=".student.SettingsActivity"
-            android:exported="false" />
-        
-        <activity
-            android:name=".student.HelpSupportActivity"
-            android:exported="false" />
-        
-        <!-- Organizer Activities -->
-        <activity
             android:name=".organizer.OrganizerHomeActivity"
             android:exported="false" />
         
-        <!-- Admin Activities -->
+        <activity
+            android:name=".organizer.OrganizerEventsActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".organizer.UserManagementActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".organizer.PaymentsActivity"
+            android:exported="false" />
+        
         <activity
             android:name=".admin.AdminHomeActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".admin.CollegeManagementActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".admin.AdminUserManagementActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".admin.AdminEventOversightActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".admin.AdminReportsActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".admin.AdminSettingsActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".HelpSupportActivity"
             android:exported="false" />
         
     </application>

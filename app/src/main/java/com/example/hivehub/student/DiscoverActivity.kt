@@ -2,10 +2,12 @@ package com.example.hivehub.student
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.hivehub.R
 import com.example.hivehub.databinding.ActivityDiscoverBinding
+import com.example.hivehub.SettingsActivity
+import com.example.hivehub.R
 
 class DiscoverActivity : AppCompatActivity() {
     
@@ -25,15 +27,14 @@ class DiscoverActivity : AppCompatActivity() {
             finish()
         }
         
-        // Settings button - Temporarily commented out for build
-        // binding.btnSettings.setOnClickListener {
-        //     val intent = Intent(this, SettingsActivity::class.java)
-        //     startActivity(intent)
-        // }
-        
-        // Filter button
-        binding.btnFilter.setOnClickListener {
-            Toast.makeText(this, "Filter clicked", Toast.LENGTH_SHORT).show()
+        // Settings button
+        findViewById<TextView>(R.id.btnSettings).setOnClickListener {
+            try {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this, "Unable to open settings", Toast.LENGTH_SHORT).show()
+            }
         }
         
         // All Filters button
@@ -79,7 +80,6 @@ class DiscoverActivity : AppCompatActivity() {
         }
         
         binding.navDiscover.setOnClickListener {
-            // Already on discover page
             Toast.makeText(this, "Already on Discover", Toast.LENGTH_SHORT).show()
         }
         

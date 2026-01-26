@@ -27,34 +27,41 @@
                 android:padding="16dp"
                 android:background="@color/white">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🏠"
-                    android:textSize="24sp"
-                    android:background="@color/primary_blue"
-                    android:padding="4dp" />
+                <!-- Profile Image -->
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_profile_placeholder"
+                    android:layout_marginEnd="12dp" />
 
-                <View
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Welcome back!"
+                        android:textSize="14sp"
+                        android:textColor="@color/medium_gray" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="John Student"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black" />
+
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/ivSettings"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="⚙️"
-                    android:textSize="20sp"
-                    android:layout_marginEnd="16dp"
-                    android:clickable="true"
-                    android:padding="8dp" />
-
-                <TextView
-                    android:id="@+id/ivNotifications"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🔔"
                     android:textSize="20sp"
                     android:clickable="true"
                     android:padding="8dp" />
@@ -77,11 +84,10 @@
                     android:padding="16dp"
                     android:gravity="center_vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="📢"
-                        android:textSize="20sp"
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/ic_home_banner"
                         android:layout_marginEnd="12dp" />
 
                     <LinearLayout
@@ -177,7 +183,9 @@
                     app:cardCornerRadius="16dp"
                     app:cardElevation="4dp"
                     android:backgroundTint="@color/primary_blue"
-                    android:clickable="true">
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"

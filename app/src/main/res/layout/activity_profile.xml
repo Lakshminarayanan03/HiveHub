@@ -81,10 +81,11 @@
                         app:cardElevation="4dp"
                         android:layout_marginBottom="16dp">
 
-                        <View
+                        <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:background="@color/primary_blue" />
+                            android:src="@drawable/ic_profile_placeholder"
+                            android:scaleType="centerCrop" />
 
                     </androidx.cardview.widget.CardView>
 

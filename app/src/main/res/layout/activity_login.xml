@@ -19,6 +19,14 @@
             android:layout_width="match_parent"
             android:layout_height="24dp" />
 
+        <!-- HiveHub Logo -->
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/ic_hivehub_logo"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="24dp" />
+
         <!-- App Title -->
         <TextView
             android:id="@+id/tvAppTitle"
@@ -29,7 +37,6 @@
             android:textStyle="bold"
             android:textColor="@color/black"
             android:gravity="center"
-            android:layout_marginTop="32dp"
             android:layout_marginBottom="48dp" />
 
         <!-- Email/Username Input -->

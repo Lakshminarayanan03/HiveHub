@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="150dp"
+    android:viewportWidth="200"
+    android:viewportHeight="150">
+    
+    <!-- Background -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M0,0h200v150h-200z" />
+    
+    <!-- Event icon -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M60,40h80v10h-80z" />
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M70,60h60v8h-60z" />
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M80,75h40v6h-40z" />
+    
+    <!-- Calendar icon -->
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M85,90h30v25h-30z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M90,95h20v15h-20z" />
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M92,97h4v3h-4z" />
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M104,97h4v3h-4z" />
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M92,102h4v3h-4z" />
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M104,102h4v3h-4z" />
+</vector>

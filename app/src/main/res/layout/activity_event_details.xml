@@ -79,9 +79,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <View
+                <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:src="@drawable/ic_event_placeholder"
+                    android:scaleType="centerCrop"
                     android:background="@color/primary_blue" />
 
                 <!-- Event Title Overlay -->

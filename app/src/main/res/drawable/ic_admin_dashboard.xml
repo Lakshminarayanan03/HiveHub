@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    
+    <!-- Background -->
+    <path
+        android:fillColor="#FFF3E0"
+        android:pathData="M0,0h100v100h-100z" />
+    
+    <!-- Admin shield -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M50,15l-20,10v25c0,12 8,23 20,25c12,-2 20,-13 20,-25v-25l-20,-10z" />
+    
+    <!-- Inner shield -->
+    <path
+        android:fillColor="#FFF3E0"
+        android:pathData="M50,25l-12,6v15c0,7 5,14 12,15c7,-1 12,-8 12,-15v-15l-12,-6z" />
+    
+    <!-- Admin icon -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M50,35m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M42,50c0,-4 3,-8 8,-8s8,4 8,8v5h-16v-5z" />
+    
+    <!-- Management elements -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M20,75h60v3h-60z" />
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M25,80h50v2h-50z" />
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M30,85h40v2h-40z" />
+</vector>

@@ -2,19 +2,16 @@ package com.example.hivehub.student
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.hivehub.R
-import com.example.hivehub.auth.RegistrationConfirmedActivity
 import com.example.hivehub.databinding.ActivityEventDetailsBinding
+import com.example.hivehub.SettingsActivity
 
 class EventDetailsActivity : AppCompatActivity() {
     
     private lateinit var binding: ActivityEventDetailsBinding
-    private var eventTitle: String = ""
-    private var eventDate: String = ""
-    private var eventTime: String = ""
-    private var eventLocation: String = ""
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,15 +19,15 @@ class EventDetailsActivity : AppCompatActivity() {
         setContentView(binding.root)
         
         // Get event data from intent
-        eventTitle = intent.getStringExtra("EVENT_TITLE") ?: "Event Title"
-        eventDate = intent.getStringExtra("EVENT_DATE") ?: "Date"
-        eventLocation = intent.getStringExtra("EVENT_LOCATION") ?: "Location"
-        val eventDescription = intent.getStringExtra("EVENT_DESCRIPTION") ?: "Event description"
+        val eventTitle = intent.getStringExtra("EVENT_TITLE") ?: "Event Title"
+        val eventDate = intent.getStringExtra("EVENT_DATE") ?: "Event Date"
+        val eventLocation = intent.getStringExtra("EVENT_LOCATION") ?: "Event Location"
+        val eventDescription = intent.getStringExtra("EVENT_DESCRIPTION") ?: "Event Description"
         val organizerName = intent.getStringExtra("ORGANIZER_NAME") ?: "Organizer"
         val attendeesCount = intent.getStringExtra("ATTENDEES_COUNT") ?: "0 people attending"
-        eventTime = intent.getStringExtra("EVENT_TIME") ?: "Time"
+        val eventTime = intent.getStringExtra("EVENT_TIME") ?: "Event Time"
         
-        // Set event data
+        // Set the data to views
         binding.tvEventTitle.text = eventTitle
         binding.tvEventDate.text = eventDate
         binding.tvEventLocation.text = eventLocation
@@ -39,23 +36,23 @@ class EventDetailsActivity : AppCompatActivity() {
         binding.tvAttendees.text = attendeesCount
         binding.tvEventTime.text = eventTime
         
-        setupClickListeners()
+        setupClickListeners(eventTitle, eventDate, eventTime, eventLocation)
     }
     
-    private fun setupClickListeners() {
+    private fun setupClickListeners(eventTitle: String, eventDate: String, eventTime: String, eventLocation: String) {
         // Back button
         binding.btnBack.setOnClickListener {
             finish()
         }
         
-        // Bookmark button
-        binding.btnBookmark.setOnClickListener {
-            Toast.makeText(this, "Event bookmarked", Toast.LENGTH_SHORT).show()
-        }
-        
-        // Share button
-        binding.btnShare.setOnClickListener {
-            Toast.makeText(this, "Share event", Toast.LENGTH_SHORT).show()
+        // Settings button
+        findViewById<TextView>(R.id.btnSettings).setOnClickListener {
+            try {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this, "Unable to open settings", Toast.LENGTH_SHORT).show()
+            }
         }
         
         // Register button
@@ -68,6 +65,16 @@ class EventDetailsActivity : AppCompatActivity() {
                 putExtra("USER_NAME", "Alex Johnson") // This could be dynamic based on logged-in user
             }
             startActivity(intent)
+        }
+        
+        // Share button
+        binding.btnShare.setOnClickListener {
+            Toast.makeText(this, "Share event clicked", Toast.LENGTH_SHORT).show()
+        }
+        
+        // Bookmark button
+        binding.btnBookmark.setOnClickListener {
+            Toast.makeText(this, "Added to bookmarks", Toast.LENGTH_SHORT).show()
         }
     }
 }

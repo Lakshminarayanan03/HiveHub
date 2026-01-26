@@ -2,10 +2,12 @@ package com.example.hivehub.student
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.hivehub.R
 import com.example.hivehub.databinding.ActivityNetworkBinding
+import com.example.hivehub.R
+import com.example.hivehub.SettingsActivity
 
 class NetworkActivity : AppCompatActivity() {
     
@@ -25,40 +27,44 @@ class NetworkActivity : AppCompatActivity() {
             finish()
         }
         
-        // Settings button - Temporarily commented out for build
-        // binding.btnSettings.setOnClickListener {
-        //     val intent = Intent(this, SettingsActivity::class.java)
-        //     startActivity(intent)
-        // }
+        // Settings button
+        findViewById<TextView>(R.id.btnSettings).setOnClickListener {
+            try {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this, "Unable to open settings", Toast.LENGTH_SHORT).show()
+            }
+        }
         
         // Connect buttons for suggested connections
         binding.btnConnect1.setOnClickListener {
-            showConnectDialog("Olivia Wilson")
+            Toast.makeText(this, "Connection request sent to Sarah Chen", Toast.LENGTH_SHORT).show()
         }
         
         binding.btnConnect2.setOnClickListener {
-            showConnectDialog("Ethan Davies")
+            Toast.makeText(this, "Connection request sent to Alex Rodriguez", Toast.LENGTH_SHORT).show()
         }
         
         // Message buttons for existing connections
         binding.btnMessage1.setOnClickListener {
-            showMessageDialog("Sophia Lee")
+            Toast.makeText(this, "Message sent to Emily Johnson", Toast.LENGTH_SHORT).show()
         }
         
         binding.btnMessage2.setOnClickListener {
-            showMessageDialog("Daniel Kim")
+            Toast.makeText(this, "Message sent to Michael Brown", Toast.LENGTH_SHORT).show()
         }
         
         binding.btnMessage3.setOnClickListener {
-            showMessageDialog("Chloe Park")
+            Toast.makeText(this, "Message sent to Jessica Davis", Toast.LENGTH_SHORT).show()
         }
         
         binding.btnMessage4.setOnClickListener {
-            showMessageDialog("Noah Brown")
+            Toast.makeText(this, "Message sent to David Wilson", Toast.LENGTH_SHORT).show()
         }
         
         binding.btnMessage5.setOnClickListener {
-            showMessageDialog("Isabella Garcia")
+            Toast.makeText(this, "Message sent to Lisa Anderson", Toast.LENGTH_SHORT).show()
         }
         
         // Bottom navigation
@@ -71,17 +77,14 @@ class NetworkActivity : AppCompatActivity() {
         binding.navDiscover.setOnClickListener {
             val intent = Intent(this, DiscoverActivity::class.java)
             startActivity(intent)
-            finish()
         }
         
         binding.navMyEvents.setOnClickListener {
             val intent = Intent(this, MyEventsActivity::class.java)
             startActivity(intent)
-            finish()
         }
         
         binding.navNetwork.setOnClickListener {
-            // Already on Network page
             Toast.makeText(this, "Already on Network", Toast.LENGTH_SHORT).show()
         }
         
@@ -89,13 +92,5 @@ class NetworkActivity : AppCompatActivity() {
             val intent = Intent(this, ProfileActivity::class.java)
             startActivity(intent)
         }
-    }
-    
-    private fun showConnectDialog(personName: String) {
-        Toast.makeText(this, "Connection request sent to $personName", Toast.LENGTH_LONG).show()
-    }
-    
-    private fun showMessageDialog(personName: String) {
-        Toast.makeText(this, "Opening chat with $personName", Toast.LENGTH_SHORT).show()
     }
 }

@@ -4,8 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.hivehub.R
 import com.example.hivehub.databinding.ActivityHomeBinding
+import com.example.hivehub.SettingsActivity
 
 class HomeActivity : AppCompatActivity() {
     
@@ -22,31 +22,40 @@ class HomeActivity : AppCompatActivity() {
     private fun setupClickListeners() {
         // Top bar actions
         binding.ivSettings.setOnClickListener {
-            val intent = Intent(this, SettingsActivity::class.java)
-            startActivity(intent)
-        }
-        
-        binding.ivNotifications.setOnClickListener {
-            Toast.makeText(this, "Notifications clicked", Toast.LENGTH_SHORT).show()
+            try {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this, "Unable to open settings", Toast.LENGTH_SHORT).show()
+            }
         }
         
         // Banner action
         binding.tvViewAll.setOnClickListener {
-            Toast.makeText(this, "View All Events", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, DiscoverActivity::class.java)
+            startActivity(intent)
         }
         
         // Main action cards
         binding.cvFindEvents.setOnClickListener {
-            Toast.makeText(this, "Find Events clicked", Toast.LENGTH_SHORT).show()
-        }
-        
-        binding.cvMyEvents.setOnClickListener {
-            val intent = Intent(this, MyEventsActivity::class.java)
+            val intent = Intent(this, DiscoverActivity::class.java)
             startActivity(intent)
         }
         
+        binding.cvMyEvents.setOnClickListener {
+            try {
+                Toast.makeText(this, "Opening My Events...", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, MyEventsActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this, "Error opening My Events: ${e.message}", Toast.LENGTH_LONG).show()
+            }
+        }
+        
         binding.cvConnect.setOnClickListener {
-            Toast.makeText(this, "Connect clicked", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, NetworkActivity::class.java)
+            startActivity(intent)
         }
         
         // Explore more sections
@@ -65,7 +74,7 @@ class HomeActivity : AppCompatActivity() {
         
         // Bottom navigation
         binding.navHome.setOnClickListener {
-            Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Already on Home", Toast.LENGTH_SHORT).show()
         }
         
         binding.navDiscover.setOnClickListener {
@@ -74,8 +83,14 @@ class HomeActivity : AppCompatActivity() {
         }
         
         binding.navMyEvents.setOnClickListener {
-            val intent = Intent(this, MyEventsActivity::class.java)
-            startActivity(intent)
+            try {
+                Toast.makeText(this, "Opening My Events from nav...", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, MyEventsActivity::class.java)
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                startActivity(intent)
+            } catch (e: Exception) {
+                Toast.makeText(this, "Error opening My Events: ${e.message}", Toast.LENGTH_LONG).show()
+            }
         }
         
         binding.navNetwork.setOnClickListener {
