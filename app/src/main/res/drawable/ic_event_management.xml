@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- Calendar Base -->
+    <path
+        android:fillColor="@color/primary_blue"
+        android:pathData="M5,4 L19,4 Q20,4 20,5 L20,19 Q20,20 19,20 L5,20 Q4,20 4,19 L4,5 Q4,4 5,4 Z" />
+    
+    <!-- Calendar Header -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M4,4 L20,4 L20,8 L4,8 Z" />
+    
+    <!-- Calendar Rings -->
+    <path
+        android:fillColor="@color/medium_gray"
+        android:pathData="M7,1 A1,1 0 0,1 7,3 A1,1 0 0,1 7,1 Z" />
+    <path
+        android:fillColor="@color/medium_gray"
+        android:pathData="M17,1 A1,1 0 0,1 17,3 A1,1 0 0,1 17,1 Z" />
+    
+    <!-- Event Dots -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M8,11 A1,1 0 0,1 8,13 A1,1 0 0,1 8,11 Z" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M12,11 A1,1 0 0,1 12,13 A1,1 0 0,1 12,11 Z" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M16,11 A1,1 0 0,1 16,13 A1,1 0 0,1 16,11 Z" />
+    
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M8,15 A1,1 0 0,1 8,17 A1,1 0 0,1 8,15 Z" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M12,15 A1,1 0 0,1 12,17 A1,1 0 0,1 12,15 Z" />
+    
+</vector>

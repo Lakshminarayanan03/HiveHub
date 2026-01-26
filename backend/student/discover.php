@@ -75,6 +75,9 @@ try {
             e.event_date,
             e.location as venue,
             e.category,
+            e.fee,
+            e.current_participants,
+            e.max_participants,
             CONCAT(u.first_name, ' ', u.last_name) as organizer_name
         FROM events e
         LEFT JOIN users u ON e.organizer_id = u.id
@@ -94,9 +97,12 @@ try {
             'title' => $event['title'],
             'short_description' => $event['short_description'],
             'event_date' => date('Y-m-d H:i:s', strtotime($event['event_date'])),
+            'formatted_date' => date('M d, Y', strtotime($event['event_date'])),
             'venue' => $event['venue'],
             'organizer_name' => $event['organizer_name'],
-            'fee' => 0.00, // Default value since column doesn't exist
+            'fee' => (float)($event['fee'] ?? 0.00),
+            'current_participants' => (int)($event['current_participants'] ?? 0),
+            'max_participants' => $event['max_participants'] ? (int)$event['max_participants'] : null,
             'category' => $event['category']
         ];
     }

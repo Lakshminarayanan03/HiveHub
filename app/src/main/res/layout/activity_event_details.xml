@@ -39,6 +39,15 @@
                 android:gravity="center" />
 
             <TextView
+                android:id="@+id/btnSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚙️"
+                android:textSize="20sp"
+                android:clickable="true"
+                android:padding="8dp" />
+
+            <TextView
                 android:id="@+id/btnBookmark"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -70,9 +79,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <View
+                <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:src="@drawable/ic_event_placeholder"
+                    android:scaleType="centerCrop"
                     android:background="@color/primary_blue" />
 
                 <!-- Event Title Overlay -->

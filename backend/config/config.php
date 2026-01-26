@@ -1,13 +1,16 @@
 <?php
 // HiveHub Central Control System Configuration
 
+require_once __DIR__ . '/../utils/Env.php';
+Env::load();
+
 // System Configuration
-define('SYSTEM_NAME', 'HiveHub Control System');
+define('SYSTEM_NAME', Env::get('SYSTEM_NAME', 'HiveHub Control System'));
 define('API_VERSION', '1.0.0');
-define('BASE_URL', 'http://localhost/hivehub-backend');
+define('BASE_URL', Env::get('BASE_URL', 'http://localhost/hivehub-backend'));
 
 // Security Configuration
-define('JWT_SECRET', 'hivehub_control_secret_key_2024');
+define('JWT_SECRET', Env::get('JWT_SECRET', 'hivehub_control_secret_key_2024'));
 define('SESSION_TIMEOUT', 3600); // 1 hour
 define('MAX_LOGIN_ATTEMPTS', 5);
 define('LOCKOUT_TIME', 900); // 15 minutes
@@ -38,10 +41,12 @@ define('AUTO_CLEANUP_LOGS', true);
 define('LOG_RETENTION_DAYS', 90);
 
 // CORS and Headers for Mobile App Integration
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, X-API-Key');
-header('Content-Type: application/json; charset=utf-8');
+if (!headers_sent()) {
+    header('Access-Control-Allow-Origin: *');
+    header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, X-API-Key');
+    header('Content-Type: application/json; charset=utf-8');
+}
 
 // Handle preflight requests
 if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {

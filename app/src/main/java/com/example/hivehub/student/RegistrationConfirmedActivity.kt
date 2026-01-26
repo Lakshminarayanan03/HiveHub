@@ -1,9 +1,13 @@
-package com.example.hivehub
+package com.example.hivehub.student
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.hivehub.databinding.ActivityRegistrationConfirmedBinding
+import com.example.hivehub.R
+import com.example.hivehub.SettingsActivity
 
 class RegistrationConfirmedActivity : AppCompatActivity() {
     
@@ -21,9 +25,11 @@ class RegistrationConfirmedActivity : AppCompatActivity() {
         val eventLocation = intent.getStringExtra("EVENT_LOCATION") ?: "Location"
         val userName = intent.getStringExtra("USER_NAME") ?: "User"
         
-        // Set dynamic content
-        binding.tvConfirmationMessage.text = "Hi $userName, your registration for $eventTitle is confirmed!"
-        binding.tvEventDateTime.text = "$eventDate at ${eventTime.split(" - ")[0]}"
+        // Set personalized confirmation message
+        binding.tvConfirmationMessage.text = "Great news, $userName! You're all set for $eventTitle"
+        
+        // Set event details
+        binding.tvEventDateTime.text = "$eventDate at $eventTime"
         binding.tvEventLocationConfirm.text = eventLocation
         
         setupClickListeners()
@@ -35,9 +41,19 @@ class RegistrationConfirmedActivity : AppCompatActivity() {
             finish()
         }
         
+        // Settings button
+        findViewById<TextView>(R.id.btnSettings).setOnClickListener {
+            try {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                android.util.Log.e("RegistrationConfirmedActivity", "Error opening settings: ${e.message}")
+            }
+        }
+        
         // Add to Calendar button
         binding.btnAddToCalendar.setOnClickListener {
-            Toast.makeText(this, "Event added to calendar!", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("RegistrationConfirmedActivity", "Event added to calendar")
         }
     }
 }

@@ -2,7 +2,15 @@
 // HiveHub Control System - Security Utilities
 
 class Security {
-    
+    private static $secret;
+
+    private static function getSecret() {
+        if (!self::$secret) {
+            self::$secret = Env::get('JWT_SECRET', 'default_secret');
+        }
+        return self::$secret;
+    }
+
     public static function hashPassword($password) {
         return password_hash($password, PASSWORD_DEFAULT);
     }
@@ -11,34 +19,48 @@ class Security {
         return password_verify($password, $hash);
     }
     
-    public static function generateToken($userId, $role) {
-        $payload = [
-            'user_id' => $userId,
-            'role' => $role,
-            'issued_at' => time(),
-            'expires_at' => time() + SESSION_TIMEOUT,
-            'system' => SYSTEM_NAME
-        ];
+    /**
+     * Generate a signed token using HMAC-SHA256
+     */
+    public static function generateToken($payload) {
+        // Add expiration and issued at if not present
+        if (!isset($payload['iat'])) $payload['iat'] = time();
+        if (!isset($payload['exp'])) $payload['exp'] = time() + SESSION_TIMEOUT;
         
-        return base64_encode(json_encode($payload));
+        $header = base64_encode(json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
+        $encodedPayload = base64_encode(json_encode($payload));
+        
+        $secret = self::getSecret();
+        $signature = hash_hmac('sha256', "$header.$encodedPayload", $secret, true);
+        $encodedSignature = base64_encode($signature);
+        
+        return "$header.$encodedPayload.$encodedSignature";
     }
     
-    public static function validateToken($token) {
-        try {
-            $payload = json_decode(base64_decode($token), true);
-            
-            if (!$payload || !isset($payload['expires_at'])) {
-                return false;
-            }
-            
-            if ($payload['expires_at'] < time()) {
-                return false; // Token expired
-            }
-            
-            return $payload;
-        } catch (Exception $e) {
-            return false;
+    /**
+     * Verify and decode a signed token
+     */
+    public static function verifyToken($token) {
+        $parts = explode('.', $token);
+        if (count($parts) !== 3) return null;
+
+        list($header, $payload, $signature) = $parts;
+        
+        $secret = self::getSecret();
+        $expectedSignature = base64_encode(hash_hmac('sha256', "$header.$payload", $secret, true));
+        
+        if ($signature !== $expectedSignature) {
+            return null; // Signature invalid
         }
+
+        $decodedPayload = json_decode(base64_decode($payload), true);
+        
+        // Check expiration
+        if (isset($decodedPayload['exp']) && $decodedPayload['exp'] < time()) {
+            return null; // Token expired
+        }
+
+        return $decodedPayload;
     }
     
     public static function sanitizeInput($input) {

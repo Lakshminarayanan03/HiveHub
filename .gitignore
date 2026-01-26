@@ -1,15 +1,26 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Android
+.gradle/
+build/
 local.properties
+*.iml
+.idea/
+*.keystore
+!debug.keystore
+
+# PHP/Backend
+vendor/
+logs/
+*.log
+composer.lock
+/backend/verify_env.php
+/backend/check_db.php
+/backend/fix_db.php
+
+# OS
+Thumbs.db
+.DS_Store
