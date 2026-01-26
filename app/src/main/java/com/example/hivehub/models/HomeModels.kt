@@ -25,7 +25,9 @@ data class DashboardEvent(
     @SerializedName("event_date") val eventDate: String,
     @SerializedName("formatted_date") val formattedDate: String,
     val venue: String,
-    val category: String
+    val category: String,
+    val fee: Double,
+    @SerializedName("current_participants") val currentParticipants: Int
 )
 
 data class HomeStats(

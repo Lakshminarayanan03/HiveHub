@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    
+    <!-- Main User -->
+    <path
+        android:fillColor="@color/primary_blue"
+        android:pathData="M12,5 A3,3 0 0,1 12,11 A3,3 0 0,1 12,5 Z" />
+    <path
+        android:fillColor="@color/primary_blue"
+        android:pathData="M12,14 C8,14 5,16 5,18.5 L5,20 L19,20 L19,18.5 C19,16 16,14 12,14 Z" />
+    
+    <!-- Secondary Users -->
+    <path
+        android:fillColor="@color/medium_gray"
+        android:pathData="M6,4 A2,2 0 0,1 6,8 A2,2 0 0,1 6,4 Z" />
+    <path
+        android:fillColor="@color/medium_gray"
+        android:pathData="M6,10 C4,10 2,11 2,12.5 L2,14 L8,14 C8,12 7,11 6,10 Z" />
+    
+    <path
+        android:fillColor="@color/medium_gray"
+        android:pathData="M18,4 A2,2 0 0,1 18,8 A2,2 0 0,1 18,4 Z" />
+    <path
+        android:fillColor="@color/medium_gray"
+        android:pathData="M18,10 C20,10 22,11 22,12.5 L22,14 L16,14 C16,12 17,11 18,10 Z" />
+    
+</vector>

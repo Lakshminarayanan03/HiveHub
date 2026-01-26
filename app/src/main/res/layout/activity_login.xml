@@ -19,6 +19,14 @@
             android:layout_width="match_parent"
             android:layout_height="24dp" />
 
+        <!-- HiveHub Logo -->
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/ic_hivehub_logo"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="24dp" />
+
         <!-- App Title -->
         <TextView
             android:id="@+id/tvAppTitle"
@@ -29,7 +37,6 @@
             android:textStyle="bold"
             android:textColor="@color/black"
             android:gravity="center"
-            android:layout_marginTop="32dp"
             android:layout_marginBottom="48dp" />
 
         <!-- Email/Username Input -->
@@ -143,15 +150,7 @@
             android:textColor="@color/white"
             android:backgroundTint="@color/primary_blue"
             app:cornerRadius="28dp"
-            android:layout_marginBottom="16dp" />
-
-        <!-- Progress Bar -->
-        <ProgressBar
-            android:id="@+id/pbLogin"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:visibility="gone" />
+            android:layout_marginBottom="24dp" />
 
         <!-- Create Account Link -->
         <LinearLayout

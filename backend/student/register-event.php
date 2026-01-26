@@ -1,5 +1,5 @@
 <?php
-// HiveHub Control System - Student Event Registration (Simplified)
+// HiveHub Control System - Student Event Registration
 require_once '../config/config.php';
 require_once '../config/database.php';
 require_once '../utils/Response.php';
@@ -41,55 +41,71 @@ try {
         Response::error('Access denied. Students only.', 403);
     }
     
-    // Database connection
-    $db = getDB();
-    
-    // Get input data
+    // Get input
     $input = json_decode(file_get_contents('php://input'), true);
     
-    if (!$input || !isset($input['event_id'])) {
-        Response::error('Event ID is required', 400);
+    if (!$input || empty($input['event_id'])) {
+        Response::error('Event ID is required');
     }
     
     $eventId = (int)$input['event_id'];
     
-    // Ensure event exists and status is approved
-    $stmt = $db->prepare("SELECT id, title, status FROM events WHERE id = ? AND status = 'approved'");
+    // Database connection
+    $db = getDB();
+    
+    // Verify user exists and is active
+    $stmt = $db->prepare("SELECT id, role, status FROM users WHERE id = ? AND role = 'student' AND status = 'active'");
+    $stmt->execute([$userId]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    if (!$user) {
+        Response::error('User not found or inactive', 401);
+    }
+    
+    // Verify event exists and is approved
+    $stmt = $db->prepare("SELECT id, title, status, max_participants, current_participants FROM events WHERE id = ? AND status = 'approved'");
     $stmt->execute([$eventId]);
     $event = $stmt->fetch(PDO::FETCH_ASSOC);
     
     if (!$event) {
-        Response::error('Event not found or not approved', 404);
+        Response::error('Event not found or not available for registration', 404);
     }
     
-    // Prevent duplicate registrations
-    $stmt = $db->prepare("SELECT id FROM event_registrations WHERE event_id = ? AND user_id = ? AND status = 'registered'");
+    // Check if already registered
+    $stmt = $db->prepare("SELECT id FROM event_registrations WHERE event_id = ? AND user_id = ?");
     $stmt->execute([$eventId, $userId]);
+    $existingRegistration = $stmt->fetch(PDO::FETCH_ASSOC);
     
-    if ($stmt->fetch()) {
+    if ($existingRegistration) {
         Response::error('Already registered for this event', 409);
     }
     
-    // Insert registration into registrations table with timestamp
-    $stmt = $db->prepare("
-        INSERT INTO event_registrations (event_id, user_id, status, registration_date) 
-        VALUES (?, ?, 'registered', NOW())
-    ");
+    // Check capacity
+    if ($event['max_participants'] && $event['current_participants'] >= $event['max_participants']) {
+        Response::error('Event is full', 409);
+    }
+    
+    // Register for event
+    $stmt = $db->prepare("INSERT INTO event_registrations (event_id, user_id, status) VALUES (?, ?, 'registered')");
     
     if ($stmt->execute([$eventId, $userId])) {
+        // Update event participant count
+        $stmt = $db->prepare("UPDATE events SET current_participants = current_participants + 1 WHERE id = ?");
+        $stmt->execute([$eventId]);
+        
         $responseData = [
             'event_id' => $eventId,
-            'user_id' => (int)$userId,
-            'registration_status' => 'registered',
-            'registration_timestamp' => date('Y-m-d H:i:s')
+            'event_title' => $event['title'],
+            'registration_date' => date('Y-m-d H:i:s'),
+            'status' => 'registered'
         ];
         
-        Response::success($responseData, 'Successfully registered for event!', 201);
+        Response::success($responseData, 'Successfully registered for event');
     } else {
-        Response::error('Registration failed. Please try again.', 500);
+        Response::error('Failed to register for event', 500);
     }
     
 } catch (Exception $e) {
-    Response::error('Error: ' . $e->getMessage(), 500);
+    Response::error('Registration failed: ' . $e->getMessage(), 500);
 }
 ?>

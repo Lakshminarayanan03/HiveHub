@@ -8,7 +8,7 @@ data class LoginRequest(
 )
 
 data class LoginResponse(
-    val status: String,
+    val success: Boolean,
     val message: String,
     val data: LoginData? = null
 )

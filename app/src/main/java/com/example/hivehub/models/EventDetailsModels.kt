@@ -19,3 +19,20 @@ data class EventDetailsData(
     val fee: Double,
     val instructions: String?
 )
+
+// Registration
+data class RegisterEventRequest(
+    @SerializedName("event_id") val eventId: Int
+)
+
+data class RegisterEventResponse(
+    val success: Boolean,
+    val message: String,
+    val data: RegisterEventData?
+)
+
+data class RegisterEventData(
+    @SerializedName("event_id") val eventId: Int,
+    @SerializedName("user_id") val userId: Int,
+    @SerializedName("registration_status") val status: String
+)

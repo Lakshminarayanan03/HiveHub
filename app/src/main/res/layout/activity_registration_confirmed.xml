@@ -123,58 +123,12 @@
                     app:cardElevation="4dp"
                     android:layout_marginBottom="24dp">
 
-                    <RelativeLayout
+                    <ImageView
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
-
-                        <!-- QR Code Background -->
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@color/white" />
-
-                        <!-- QR Code Pattern Simulation -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:orientation="vertical"
-                            android:padding="16dp">
-
-                            <!-- Top section with pattern -->
-                            <View
-                                android:layout_width="match_parent"
-                                android:layout_height="0dp"
-                                android:layout_weight="1"
-                                android:background="@color/black" />
-
-                            <!-- Middle section with text -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="40dp"
-                                android:orientation="horizontal"
-                                android:background="@color/white"
-                                android:gravity="center">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="QR CODE"
-                                    android:textSize="12sp"
-                                    android:textColor="@color/black"
-                                    android:textStyle="bold" />
-
-                            </LinearLayout>
-
-                            <!-- Bottom section with pattern -->
-                            <View
-                                android:layout_width="match_parent"
-                                android:layout_height="0dp"
-                                android:layout_weight="1"
-                                android:background="@color/black" />
-
-                        </LinearLayout>
-
-                    </RelativeLayout>
+                        android:layout_height="match_parent"
+                        android:src="@drawable/ic_qr_code"
+                        android:scaleType="centerInside"
+                        android:padding="16dp" />
 
                 </androidx.cardview.widget.CardView>
 

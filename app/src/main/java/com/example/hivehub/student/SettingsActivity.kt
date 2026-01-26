@@ -2,7 +2,6 @@ package com.example.hivehub.student
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.hivehub.R
 import com.example.hivehub.databinding.ActivitySettingsBinding
@@ -38,20 +37,20 @@ class SettingsActivity : AppCompatActivity() {
         
         // Privacy & Security
         binding.llPrivacyPolicy.setOnClickListener {
-            Toast.makeText(this, "Opening Privacy Policy", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("SettingsActivity", "Privacy Policy clicked")
         }
         
         binding.llSecuritySettings.setOnClickListener {
-            Toast.makeText(this, "Opening Security Settings", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("SettingsActivity", "Security Settings clicked")
         }
         
         // Account Settings
         binding.llChangePassword.setOnClickListener {
-            Toast.makeText(this, "Opening Change Password", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("SettingsActivity", "Change Password clicked")
         }
         
         binding.llLinkedAccounts.setOnClickListener {
-            Toast.makeText(this, "Opening Linked Accounts", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("SettingsActivity", "Linked Accounts clicked")
         }
         
         // About App
@@ -61,19 +60,19 @@ class SettingsActivity : AppCompatActivity() {
         }
         
         binding.llTermsOfService.setOnClickListener {
-            Toast.makeText(this, "Opening Terms of Service", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("SettingsActivity", "Terms of Service clicked")
         }
     }
     
     private fun togglePushNotifications() {
         pushNotificationsEnabled = !pushNotificationsEnabled
         val status = if (pushNotificationsEnabled) "enabled" else "disabled"
-        Toast.makeText(this, "Push notifications $status", Toast.LENGTH_SHORT).show()
+        android.util.Log.d("SettingsActivity", "Push notifications $status")
     }
     
     private fun toggleDarkMode() {
         darkModeEnabled = !darkModeEnabled
         val status = if (darkModeEnabled) "enabled" else "disabled"
-        Toast.makeText(this, "Dark mode $status", Toast.LENGTH_SHORT).show()
+        android.util.Log.d("SettingsActivity", "Dark mode $status")
     }
 }

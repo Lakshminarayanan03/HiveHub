@@ -2,125 +2,161 @@ package com.example.hivehub.student
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.hivehub.R
-import com.example.hivehub.auth.RegistrationConfirmedActivity
 import com.example.hivehub.databinding.ActivityEventDetailsBinding
-
-import com.example.hivehub.api.RetrofitClient
-import com.example.hivehub.auth.LoginActivity
-import com.example.hivehub.models.EventDetailsResponse
-import retrofit2.Call
-import retrofit2.Callback
-import retrofit2.Response
+import com.example.hivehub.SettingsActivity
 
 class EventDetailsActivity : AppCompatActivity() {
     
     private lateinit var binding: ActivityEventDetailsBinding
-    private var eventId: Int = -1
-    private var currentEvent: com.example.hivehub.models.EventDetailsData? = null
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityEventDetailsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         
-        eventId = intent.getIntExtra("EVENT_ID", -1)
-        
-        if (eventId != -1) {
-            fetchEventDetails()
-        } else {
-            // Fallback for intent-based data (optional legacy support)
-            populateFromIntent()
-        }
-        
-        setupClickListeners()
-    }
-
-    private fun fetchEventDetails() {
-        val sharedPref = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
-        val token = sharedPref.getString("AUTH_TOKEN", null)
-
-        if (token == null) {
-            startActivity(Intent(this, LoginActivity::class.java))
+        // Get event ID from intent
+        val eventId = intent.getIntExtra("event_id", -1)
+        if (eventId == -1) {
+            Toast.makeText(this, "Invalid event ID", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
+        
+        setupClickListeners(eventId)
+        loadEventDetails(eventId)
+    }
 
-        RetrofitClient.instance.getEventDetails("Bearer $token", eventId).enqueue(object : Callback<EventDetailsResponse> {
-            override fun onResponse(call: Call<EventDetailsResponse>, response: Response<EventDetailsResponse>) {
-                if (response.isSuccessful) {
-                    val data = response.body()?.data
-                    if (data != null) {
-                        currentEvent = data
-                        updateUI(data)
+    private fun loadEventDetails(eventId: Int) {
+        val token = com.example.hivehub.utils.SecurityUtils.getToken(this)
+        if (token == null) return
+
+        com.example.hivehub.api.RetrofitClient.instance.getEventDetails("Bearer $token", eventId)
+            .enqueue(object : retrofit2.Callback<com.example.hivehub.models.EventDetailsResponse> {
+                override fun onResponse(
+                    call: retrofit2.Call<com.example.hivehub.models.EventDetailsResponse>,
+                    response: retrofit2.Response<com.example.hivehub.models.EventDetailsResponse>
+                ) {
+                    if (response.isSuccessful && response.body()?.success == true) {
+                        response.body()?.data?.let { data ->
+                            updateUI(data)
+                        }
+                    } else {
+                        Toast.makeText(this@EventDetailsActivity, "Failed to load details", Toast.LENGTH_SHORT).show()
                     }
-                } else {
-                    Toast.makeText(this@EventDetailsActivity, "Failed to load event details", Toast.LENGTH_SHORT).show()
                 }
-            }
 
-            override fun onFailure(call: Call<EventDetailsResponse>, t: Throwable) {
-                Toast.makeText(this@EventDetailsActivity, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
-            }
-        })
+                override fun onFailure(call: retrofit2.Call<com.example.hivehub.models.EventDetailsResponse>, t: Throwable) {
+                    Toast.makeText(this@EventDetailsActivity, "Network error", Toast.LENGTH_SHORT).show()
+                }
+            })
     }
 
-    private fun updateUI(event: com.example.hivehub.models.EventDetailsData) {
-        binding.tvEventTitle.text = event.title
-        binding.tvEventDate.text = event.eventDate
-        binding.tvEventTime.text = event.eventTime
-        binding.tvEventLocation.text = event.venue
-        binding.tvEventDescription.text = event.fullDescription
-        binding.tvOrganizerName.text = event.organizerName
-        binding.tvAttendees.text = "Loading attendees..." // Dashboard/Discover has this, Details API might need it
-    }
-
-    private fun populateFromIntent() {
-        binding.tvEventTitle.text = intent.getStringExtra("EVENT_TITLE") ?: "Event Title"
-        binding.tvEventDate.text = intent.getStringExtra("EVENT_DATE") ?: "Date"
-        binding.tvEventLocation.text = intent.getStringExtra("EVENT_LOCATION") ?: "Location"
-        binding.tvEventDescription.text = intent.getStringExtra("EVENT_DESCRIPTION") ?: "Event description"
-        binding.tvOrganizerName.text = intent.getStringExtra("ORGANIZER_NAME") ?: "Organizer"
-        binding.tvAttendees.text = intent.getStringExtra("ATTENDEES_COUNT") ?: "0 people attending"
-        binding.tvEventTime.text = intent.getStringExtra("EVENT_TIME") ?: "Time"
+    private fun updateUI(data: com.example.hivehub.models.EventDetailsData) {
+        binding.tvEventTitle.text = data.title
+        binding.tvEventDate.text = data.eventDate
+        binding.tvEventTime.text = data.eventTime
+        binding.tvEventLocation.text = data.venue
+        binding.tvEventDescription.text = data.fullDescription
+        binding.tvOrganizerName.text = data.organizerName
+        binding.tvAttendees.text = "Free Entry" // Placeholder or use fee
+        
+        if (data.fee > 0) {
+            binding.tvAttendees.text = "Fee: $${data.fee}"
+        }
     }
     
-    private fun setupClickListeners() {
+    private fun setupClickListeners(eventId: Int) {
         // Back button
         binding.btnBack.setOnClickListener {
             finish()
         }
         
-        // Bookmark button
-        binding.btnBookmark.setOnClickListener {
-            Toast.makeText(this, "Event bookmarked", Toast.LENGTH_SHORT).show()
-        }
-        
-        // Share button
-        binding.btnShare.setOnClickListener {
-            Toast.makeText(this, "Share event", Toast.LENGTH_SHORT).show()
+        // Settings button
+        findViewById<TextView>(R.id.btnSettings).setOnClickListener {
+            try {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                android.util.Log.e("EventDetailsActivity", "Error opening settings: ${e.message}")
+            }
         }
         
         // Register button
         binding.btnRegister.setOnClickListener {
-            val event = currentEvent
-            val intent = Intent(this, RegistrationConfirmedActivity::class.java).apply {
-                if (event != null) {
-                    putExtra("EVENT_TITLE", event.title)
-                    putExtra("EVENT_DATE", event.eventDate)
-                    putExtra("EVENT_TIME", event.eventTime)
-                    putExtra("EVENT_LOCATION", event.venue)
-                } else {
-                    putExtra("EVENT_TITLE", binding.tvEventTitle.text.toString())
-                    putExtra("EVENT_DATE", binding.tvEventDate.text.toString())
-                    putExtra("EVENT_TIME", binding.tvEventTime.text.toString())
-                    putExtra("EVENT_LOCATION", binding.tvEventLocation.text.toString())
-                }
-                putExtra("USER_NAME", "Student") // In a real app, fetch from sharedPrefs/profile
-            }
-            startActivity(intent)
+            registerForEvent(eventId)
         }
+        
+        // Share button
+        binding.btnShare.setOnClickListener {
+            android.util.Log.d("EventDetailsActivity", "Share event clicked")
+        }
+        
+        // Bookmark button
+        binding.btnBookmark.setOnClickListener {
+            android.util.Log.d("EventDetailsActivity", "Added to bookmarks")
+        }
+    }
+
+    private fun registerForEvent(eventId: Int) {
+        android.util.Log.d("EventDetails", "registerForEvent clicked for ID: $eventId")
+        val token = com.example.hivehub.utils.SecurityUtils.getToken(this)
+        
+        if (token == null) {
+            android.util.Log.e("EventDetails", "No auth token found, cannot register")
+            Toast.makeText(this, "Session expired, please login again", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        android.util.Log.d("EventDetails", "Token retrieved successfully, starting API call")
+        val prefs = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
+        val userEmail = prefs.getString("user_email", "User")
+        val userName = userEmail?.split("@")?.get(0)?.replaceFirstChar { it.uppercase() } ?: "Student"
+
+        binding.btnRegister.isEnabled = false
+        binding.btnRegister.text = "Registering..."
+
+        val request = com.example.hivehub.models.RegisterEventRequest(eventId)
+        com.example.hivehub.api.RetrofitClient.instance.registerEvent("Bearer $token", request)
+            .enqueue(object : retrofit2.Callback<com.example.hivehub.models.RegisterEventResponse> {
+                override fun onResponse(
+                    call: retrofit2.Call<com.example.hivehub.models.RegisterEventResponse>,
+                    response: retrofit2.Response<com.example.hivehub.models.RegisterEventResponse>
+                ) {
+                    android.util.Log.d("EventDetails", "API Response received: ${response.code()}")
+                    binding.btnRegister.isEnabled = true
+                    binding.btnRegister.text = "Register"
+
+                    if (response.isSuccessful && response.body()?.success == true) {
+                        android.util.Log.d("EventDetails", "Registration successful, navigating to confirmation")
+                        val intent = Intent(this@EventDetailsActivity, RegistrationConfirmedActivity::class.java).apply {
+                            putExtra("EVENT_TITLE", binding.tvEventTitle.text.toString())
+                            putExtra("EVENT_DATE", binding.tvEventDate.text.toString())
+                            putExtra("EVENT_TIME", binding.tvEventTime.text.toString())
+                            putExtra("EVENT_LOCATION", binding.tvEventLocation.text.toString())
+                            putExtra("USER_NAME", userName)
+                        }
+                        startActivity(intent)
+                        finish()
+                    } else if (response.code() == 409) {
+                        android.util.Log.w("EventDetails", "Already registered (409)")
+                        Toast.makeText(this@EventDetailsActivity, "You are already registered!", Toast.LENGTH_SHORT).show()
+                    } else {
+                        val errorMsg = response.body()?.message ?: "Registration failed"
+                        android.util.Log.e("EventDetails", "Registration failed: $errorMsg")
+                        Toast.makeText(this@EventDetailsActivity, errorMsg, Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onFailure(call: retrofit2.Call<com.example.hivehub.models.RegisterEventResponse>, t: Throwable) {
+                    android.util.Log.e("EventDetails", "Network error during registration: ${t.message}")
+                    binding.btnRegister.isEnabled = true
+                    binding.btnRegister.text = "Register"
+                    Toast.makeText(this@EventDetailsActivity, "Network error: ${t.message}", Toast.LENGTH_SHORT).show()
+                }
+            })
     }
 }

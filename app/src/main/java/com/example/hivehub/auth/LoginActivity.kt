@@ -1,6 +1,7 @@
 package com.example.hivehub.auth
 
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
@@ -8,32 +9,34 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.hivehub.R
+import com.example.hivehub.api.RetrofitClient
 import com.example.hivehub.databinding.ActivityLoginBinding
+import com.example.hivehub.models.LoginRequest
+import com.example.hivehub.models.LoginResponse
 import com.example.hivehub.student.HomeActivity
 import com.example.hivehub.organizer.OrganizerHomeActivity
 import com.example.hivehub.admin.AdminHomeActivity
-
-import com.example.hivehub.api.RetrofitClient
-import com.example.hivehub.models.LoginRequest
-import com.example.hivehub.models.LoginResponse
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
 class LoginActivity : AppCompatActivity() {
-    
+
     private lateinit var binding: ActivityLoginBinding
     private var selectedRole: String = ""
-    
+    private lateinit var sharedPreferences: SharedPreferences
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        sharedPreferences = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
         
         setupRoleSpinner()
         setupClickListeners()
     }
-    
+
     private fun setupRoleSpinner() {
         // Create role options array
         val roles = arrayOf(
@@ -42,144 +45,152 @@ class LoginActivity : AppCompatActivity() {
             getString(R.string.role_organizer),
             getString(R.string.role_administrator)
         )
-        
+
         // Create adapter for spinner
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, roles)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spinnerRole.adapter = adapter
-        
+
         // Handle role selection
         binding.spinnerRole.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 selectedRole = if (position > 0) roles[position] else ""
             }
-            
+
             override fun onNothingSelected(parent: AdapterView<*>?) {
                 selectedRole = ""
             }
         }
     }
-    
+
     private fun setupClickListeners() {
         binding.btnLogin.setOnClickListener {
-            val email = binding.etEmailUsername.text.toString().trim()
-            val password = binding.etPassword.text.toString().trim()
-            
-            if (validateInput(email, password, selectedRole)) {
-                performLogin(email, password, selectedRole)
-            }
+            performLogin()
         }
-        
-        binding.tvForgotPassword.setOnClickListener {
-            Toast.makeText(this, "Forgot Password clicked", Toast.LENGTH_SHORT).show()
-            // TODO: Implement forgot password functionality
+
+        // Forgot password link
+        binding.tvForgotPassword?.setOnClickListener {
+            Toast.makeText(this, "Forgot password feature coming soon", Toast.LENGTH_SHORT).show()
         }
-        
-        binding.tvCreateAccount.setOnClickListener {
-            Toast.makeText(this, "Create Account clicked", Toast.LENGTH_SHORT).show()
-            // TODO: Navigate to registration screen
+
+        // Create account link
+        binding.tvCreateAccount?.setOnClickListener {
+            Toast.makeText(this, "Account creation feature coming soon", Toast.LENGTH_SHORT).show()
         }
     }
-    
-    private fun validateInput(email: String, password: String, role: String): Boolean {
-        if (email.isEmpty()) {
-            binding.etEmailUsername.error = getString(R.string.error_email_required)
-            return false
+
+    private fun performLogin() {
+        val email = binding.etEmailUsername.text.toString().trim()
+        val password = binding.etPassword.text.toString().trim()
+
+        if (email.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show()
+            return
         }
-        
-        if (password.isEmpty()) {
-            binding.etPassword.error = getString(R.string.error_password_required)
-            return false
+
+        if (selectedRole.isEmpty()) {
+            Toast.makeText(this, "Please select a role", Toast.LENGTH_SHORT).show()
+            return
         }
-        
-        if (password.length < 6) {
-            binding.etPassword.error = getString(R.string.error_password_length)
-            return false
-        }
-        
-        if (role.isEmpty()) {
-            Toast.makeText(this, getString(R.string.error_role_required), Toast.LENGTH_SHORT).show()
-            return false
-        }
-        
-        return true
-    }
-    
-    private fun performLogin(email: String, password: String, role: String) {
-        // Show loading state
-        binding.pbLogin.visibility = View.VISIBLE
+
+        // Show loading
         binding.btnLogin.isEnabled = false
-        
+        binding.btnLogin.text = "Logging in..."
+
+        // Create login request
         val loginRequest = LoginRequest(email, password)
-        
+
+        // Make API call
         RetrofitClient.instance.login(loginRequest).enqueue(object : Callback<LoginResponse> {
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
-                binding.pbLogin.visibility = View.GONE
                 binding.btnLogin.isEnabled = true
-                
+                binding.btnLogin.text = "Login"
+
                 if (response.isSuccessful) {
                     val loginResponse = response.body()
-                    if (loginResponse != null && loginResponse.data != null) {
-                        val user = loginResponse.data.user
-                        
-                        // Check if selected role matches database role
-                        // Note: Database uses lowercase 'student', 'organizer', 'admin'
-                        val dbRole = user.role.lowercase()
-                        val selectedRoleLower = role.lowercase()
-                        
-                        // Simple check - in production you might want more robust mapping
-                        if (dbRole.contains("student") && selectedRoleLower.contains("student") ||
-                            dbRole.contains("organizer") && selectedRoleLower.contains("organizer") ||
-                            dbRole.contains("admin") && selectedRoleLower.contains("admin")) {
-                            
-                            handleLoginSuccess(user.role, loginResponse.data.token)
-                        } else {
-                            Toast.makeText(this@LoginActivity, "Invalid role for this account", Toast.LENGTH_SHORT).show()
+                    if (loginResponse?.success == true) {
+                        val backendRole = loginResponse.data?.user?.role?.lowercase() ?: ""
+                        val selectedRoleLower = when (selectedRole) {
+                            getString(R.string.role_student) -> "student"
+                            getString(R.string.role_organizer) -> "organizer"
+                            getString(R.string.role_administrator) -> "admin"
+                            else -> ""
                         }
+
+                        // Debug logging
+                        android.util.Log.d("LoginActivity", "Backend role: $backendRole")
+                        android.util.Log.d("LoginActivity", "Selected role: $selectedRoleLower")
+
+                        // Validate role match
+                        if (backendRole != selectedRoleLower) {
+                            Toast.makeText(this@LoginActivity, 
+                                "Role mismatch: You are registered as ${backendRole.capitalize()}, but selected ${selectedRoleLower.capitalize()}", 
+                                Toast.LENGTH_LONG).show()
+                            return
+                        }
+
+                        // Save user data securely
+                        com.example.hivehub.utils.SecurityUtils.saveToken(this@LoginActivity, loginResponse.data?.token ?: "")
+                        
+                        val editor = sharedPreferences.edit()
+                        editor.putString("user_role", loginResponse.data?.user?.role)
+                        editor.putString("user_email", loginResponse.data?.user?.email)
+                        editor.putInt("user_id", loginResponse.data?.user?.id ?: 0)
+                        editor.apply()
+
+                        // Debug logging
+                        android.util.Log.d("LoginActivity", "About to navigate to: $backendRole")
+
+                        // Navigate based on validated role
+                        navigateToHome(backendRole)
                     } else {
                         Toast.makeText(this@LoginActivity, loginResponse?.message ?: "Login failed", Toast.LENGTH_SHORT).show()
                     }
                 } else {
-                    Toast.makeText(this@LoginActivity, "Error: ${response.code()}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@LoginActivity, "Login failed: ${response.message()}", Toast.LENGTH_SHORT).show()
                 }
             }
-            
+
             override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
-                binding.pbLogin.visibility = View.GONE
                 binding.btnLogin.isEnabled = true
-                Toast.makeText(this@LoginActivity, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
+                binding.btnLogin.text = "Login"
+                Toast.makeText(this@LoginActivity, "Network error: ${t.message}", Toast.LENGTH_SHORT).show()
             }
         })
     }
-    
-    private fun handleLoginSuccess(dbRole: String, token: String) {
-        // Save token for future authenticated requests
-        val sharedPref = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
-        with(sharedPref.edit()) {
-            putString("AUTH_TOKEN", token)
-            apply()
-        }
 
-        Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
+    private fun navigateToHome(userRole: String) {
+        android.util.Log.d("LoginActivity", "navigateToHome called with role: $userRole")
         
-        val intent = when (dbRole.lowercase()) {
-            "student" -> Intent(this, HomeActivity::class.java).apply {
-                putExtra("USER_ROLE", "STUDENT")
+        val intent = when (userRole.lowercase()) {
+            "student" -> {
+                android.util.Log.d("LoginActivity", "Creating intent for HomeActivity")
+                Intent(this, HomeActivity::class.java)
             }
-            "organizer" -> Intent(this, OrganizerHomeActivity::class.java).apply {
-                putExtra("USER_ROLE", "ORGANIZER")
+            "organizer" -> {
+                android.util.Log.d("LoginActivity", "Creating intent for OrganizerHomeActivity")
+                Intent(this, OrganizerHomeActivity::class.java)
             }
-            "admin" -> Intent(this, AdminHomeActivity::class.java).apply {
-                putExtra("USER_ROLE", "ADMINISTRATOR")
+            "admin" -> {
+                android.util.Log.d("LoginActivity", "Creating intent for AdminHomeActivity")
+                Intent(this, AdminHomeActivity::class.java)
             }
-            else -> null
+            else -> {
+                android.util.Log.d("LoginActivity", "Default: Creating intent for HomeActivity")
+                Intent(this, HomeActivity::class.java)
+            }
         }
         
-        intent?.let {
-            startActivity(it)
-            finish()
-        } ?: run {
-            Toast.makeText(this, "Unknown role: $dbRole", Toast.LENGTH_SHORT).show()
+        android.util.Log.d("LoginActivity", "Starting activity: ${intent.component?.className}")
+        startActivity(intent)
+        finish()
+    }
+
+    private fun String.capitalize(): String {
+        return if (this.isNotEmpty()) {
+            this.first().uppercaseChar() + this.substring(1)
+        } else {
+            this
         }
     }
 }

@@ -40,15 +40,8 @@ try {
         $passwordValid = true;
     }
     // Method 2: Direct comparison (for testing)
-    elseif ($password === $user['password_hash']) {
-        $passwordValid = true;
-    }
-    // Method 3: Generate fresh hash and compare
-    elseif ($password === 'password123') {
-        $testHash = password_hash('password123', PASSWORD_DEFAULT);
-        if (password_verify($password, $testHash)) {
-            $passwordValid = true;
-        }
+    else {
+    $passwordValid = false;
     }
     
     if (!$passwordValid) {

@@ -1,13 +1,16 @@
 package com.example.hivehub.student
 
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
-import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.hivehub.R
-import com.example.hivehub.auth.LoginActivity
 import com.example.hivehub.databinding.ActivityProfileBinding
+import com.example.hivehub.R
+import com.example.hivehub.SettingsActivity
+import com.example.hivehub.auth.LoginActivity
+import com.example.hivehub.utils.BottomNavigationHelper
 import com.example.hivehub.api.RetrofitClient
 import com.example.hivehub.models.ProfileResponse
 import retrofit2.Call
@@ -17,60 +20,100 @@ import retrofit2.Response
 class ProfileActivity : AppCompatActivity() {
     
     private lateinit var binding: ActivityProfileBinding
+    private lateinit var sharedPreferences: SharedPreferences
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityProfileBinding.inflate(layoutInflater)
         setContentView(binding.root)
         
+        sharedPreferences = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
+        
         setupClickListeners()
-        fetchProfileData()
+        loadProfileData()
     }
-
-    private fun fetchProfileData() {
-        val sharedPref = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
-        val token = sharedPref.getString("AUTH_TOKEN", null)
-
+    
+    private fun loadProfileData() {
+        val token = com.example.hivehub.utils.SecurityUtils.getToken(this)
         if (token == null) {
-            Toast.makeText(this, "Session expired, please login again", Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
+            android.util.Log.e("ProfileActivity", "No auth token found")
             return
         }
-
-        // Add a simple loading state? (There is no ProgressBar in layout yet, let's just use toast)
-        // Actually I should add a ProgressBar to activity_profile.xml too.
+        
+        android.util.Log.d("ProfileActivity", "Making API call to profile with token: $token")
         
         RetrofitClient.instance.getProfile("Bearer $token").enqueue(object : Callback<ProfileResponse> {
             override fun onResponse(call: Call<ProfileResponse>, response: Response<ProfileResponse>) {
+                android.util.Log.d("ProfileActivity", "API Response received: ${response.code()}")
                 if (response.isSuccessful) {
-                    val profile = response.body()?.data
-                    if (profile != null) {
-                        updateUI(profile)
+                    val profileResponse = response.body()
+                    android.util.Log.d("ProfileActivity", "Response body: $profileResponse")
+                    if (profileResponse?.success == true) {
+                        updateProfileUI(profileResponse)
+                    } else {
+                        android.util.Log.e("ProfileActivity", "API returned success=false: ${profileResponse?.message}")
                     }
                 } else {
-                    Toast.makeText(this@ProfileActivity, "Failed to load profile", Toast.LENGTH_SHORT).show()
+                    android.util.Log.e("ProfileActivity", "API Error: ${response.code()} - ${response.message()}")
                 }
             }
-
+            
             override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
-                Toast.makeText(this@ProfileActivity, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
+                android.util.Log.e("ProfileActivity", "Network error: ${t.message}")
             }
         })
     }
+    
+    private fun updateProfileUI(profileResponse: ProfileResponse) {
+        profileResponse.data?.let { profile ->
+            android.util.Log.d("ProfileActivity", "Updating UI with profile data: $profile")
+            
+            try {
+                // Update profile name
+                val profileNameTextView = findViewById<android.widget.TextView>(com.example.hivehub.R.id.tvProfileName)
+                profileNameTextView?.text = profile.name
+                
+                // Update profile description with college and department
+                val description = if (profile.department != null && profile.college != null) {
+                    "${profile.department} Student | ${profile.college}"
+                } else if (profile.college != null) {
+                    "Student at ${profile.college}"
+                } else {
+                    "Student"
+                }
+                val profileDescTextView = findViewById<android.widget.TextView>(com.example.hivehub.R.id.tvProfileDescription)
+                profileDescTextView?.text = description
+                
+                // Update events count
+                val eventsCountTextView = findViewById<android.widget.TextView>(com.example.hivehub.R.id.tvEventsCount)
+                eventsCountTextView?.text = profile.totalEventsRegistered.toString()
+                
+                // Update college
+                val collegeTextView = findViewById<android.widget.TextView>(com.example.hivehub.R.id.tvProfileCollege)
+                collegeTextView?.text = profile.college ?: "Not specified"
+                
+                // Update major/department
+                val majorTextView = findViewById<android.widget.TextView>(com.example.hivehub.R.id.tvProfileMajor)
+                majorTextView?.text = profile.department ?: "Not specified"
+                
+                // Update email
+                val emailTextView = findViewById<android.widget.TextView>(com.example.hivehub.R.id.tvProfileEmail)
+                emailTextView?.text = profile.email
 
-    private fun updateUI(profile: com.example.hivehub.models.ProfileData) {
-        binding.tvProfileName.text = profile.name
-        binding.tvProfileEmail.text = profile.email
-        binding.tvProfileCollege.text = profile.college ?: "Not provided"
-        binding.tvProfileMajor.text = profile.department ?: "Not provided"
-        binding.tvProfilePhone.text = profile.phone ?: "Not provided"
-        
-        val description = "${profile.department ?: ""} Student | ${profile.college ?: ""}"
-        binding.tvProfileDescription.text = description
-        
-        binding.tvEventsAttendedCount.text = profile.totalEventsRegistered.toString()
+                
+            } catch (e: Exception) {
+                android.util.Log.e("ProfileActivity", "Error updating UI: ${e.message}")
+            }
+            
+            // Log the profile data for debugging
+            android.util.Log.d("ProfileActivity", "Name: ${profile.name}")
+            android.util.Log.d("ProfileActivity", "Email: ${profile.email}")
+            android.util.Log.d("ProfileActivity", "College: ${profile.college}")
+            android.util.Log.d("ProfileActivity", "Department: ${profile.department}")
+            android.util.Log.d("ProfileActivity", "Phone: ${profile.phone}")
+            android.util.Log.d("ProfileActivity", "Year of Study: ${profile.yearOfStudy}")
+            android.util.Log.d("ProfileActivity", "Total Events: ${profile.totalEventsRegistered}")
+        }
     }
     
     private fun setupClickListeners() {
@@ -80,79 +123,63 @@ class ProfileActivity : AppCompatActivity() {
         }
         
         // Settings button
-        binding.btnSettings.setOnClickListener {
-            val intent = Intent(this, SettingsActivity::class.java)
-            startActivity(intent)
+        findViewById<TextView>(R.id.btnSettings).setOnClickListener {
+            try {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                android.util.Log.e("ProfileActivity", "Error opening settings: ${e.message}")
+            }
         }
         
-        // Edit Profile button
+        // Edit Profile
         binding.btnEditProfile.setOnClickListener {
-            Toast.makeText(this, "Edit Profile clicked", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("ProfileActivity", "Edit Profile clicked")
         }
         
         // Privacy Settings
         binding.llAccountDiscoverable.setOnClickListener {
-            Toast.makeText(this, "Account Discoverable settings", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("ProfileActivity", "Account Discoverable clicked")
         }
         
         binding.llShowActivityStatus.setOnClickListener {
-            Toast.makeText(this, "Activity Status settings", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("ProfileActivity", "Activity Status clicked")
         }
         
-        // Security Settings
+        // Security
         binding.llChangePassword.setOnClickListener {
-            Toast.makeText(this, "Change Password", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("ProfileActivity", "Change Password clicked")
         }
         
         binding.llTwoFactor.setOnClickListener {
-            Toast.makeText(this, "Two-Factor Authentication", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("ProfileActivity", "Two-Factor clicked")
         }
         
         // Account Actions
         binding.llFeedbackSupport.setOnClickListener {
-            Toast.makeText(this, "Feedback & Support", Toast.LENGTH_SHORT).show()
+            android.util.Log.d("ProfileActivity", "Feedback & Support clicked")
         }
         
         binding.llLogout.setOnClickListener {
-            showLogoutDialog()
+            performLogout()
         }
         
         // Bottom navigation
-        binding.navHome.setOnClickListener {
-            val intent = Intent(this, HomeActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-        
-        binding.navDiscover.setOnClickListener {
-            val intent = Intent(this, DiscoverActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-        
-        binding.navMyEvents.setOnClickListener {
-            val intent = Intent(this, MyEventsActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-        
-        binding.navNetwork.setOnClickListener {
-            val intent = Intent(this, NetworkActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-        
-        binding.navProfile.setOnClickListener {
-            // Already on Profile page
-            Toast.makeText(this, "Already on Profile", Toast.LENGTH_SHORT).show()
-        }
+        BottomNavigationHelper.setupBottomNavigation(
+            activity = this,
+            navHome = binding.navHome,
+            navDiscover = binding.navDiscover,
+            navMyEvents = binding.navMyEvents,
+            navNetwork = binding.navNetwork,
+            navProfile = binding.navProfile,
+            currentActivity = "profile"
+        )
     }
     
-    private fun showLogoutDialog() {
-        // In a real app, you would show a confirmation dialog
-        Toast.makeText(this, "Logging out...", Toast.LENGTH_SHORT).show()
-        
-        // Navigate back to login
+    private fun performLogout() {
+        android.util.Log.d("ProfileActivity", "Logging out")
+        com.example.hivehub.utils.SecurityUtils.clearToken(this)
+        sharedPreferences.edit().clear().apply()
         val intent = Intent(this, LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)

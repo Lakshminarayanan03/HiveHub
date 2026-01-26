@@ -2,10 +2,13 @@ package com.example.hivehub.student
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.hivehub.R
 import com.example.hivehub.databinding.ActivityNetworkBinding
+import com.example.hivehub.R
+import com.example.hivehub.SettingsActivity
+import com.example.hivehub.utils.BottomNavigationHelper
 
 class NetworkActivity : AppCompatActivity() {
     
@@ -25,77 +28,55 @@ class NetworkActivity : AppCompatActivity() {
             finish()
         }
         
-        // Settings button - Temporarily commented out for build
-        // binding.btnSettings.setOnClickListener {
-        //     val intent = Intent(this, SettingsActivity::class.java)
-        //     startActivity(intent)
-        // }
+        // Settings button
+        findViewById<TextView>(R.id.btnSettings).setOnClickListener {
+            try {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                android.util.Log.e("NetworkActivity", "Error opening settings: ${e.message}")
+            }
+        }
         
         // Connect buttons for suggested connections
         binding.btnConnect1.setOnClickListener {
-            showConnectDialog("Olivia Wilson")
+            android.util.Log.d("NetworkActivity", "Connection request sent to Sarah Chen")
         }
         
         binding.btnConnect2.setOnClickListener {
-            showConnectDialog("Ethan Davies")
+            android.util.Log.d("NetworkActivity", "Connection request sent to Alex Rodriguez")
         }
         
         // Message buttons for existing connections
         binding.btnMessage1.setOnClickListener {
-            showMessageDialog("Sophia Lee")
+            android.util.Log.d("NetworkActivity", "Message sent to Emily Johnson")
         }
         
         binding.btnMessage2.setOnClickListener {
-            showMessageDialog("Daniel Kim")
+            android.util.Log.d("NetworkActivity", "Message sent to Michael Brown")
         }
         
         binding.btnMessage3.setOnClickListener {
-            showMessageDialog("Chloe Park")
+            android.util.Log.d("NetworkActivity", "Message sent to Jessica Davis")
         }
         
         binding.btnMessage4.setOnClickListener {
-            showMessageDialog("Noah Brown")
+            android.util.Log.d("NetworkActivity", "Message sent to David Wilson")
         }
         
         binding.btnMessage5.setOnClickListener {
-            showMessageDialog("Isabella Garcia")
+            android.util.Log.d("NetworkActivity", "Message sent to Lisa Anderson")
         }
         
         // Bottom navigation
-        binding.navHome.setOnClickListener {
-            val intent = Intent(this, HomeActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-        
-        binding.navDiscover.setOnClickListener {
-            val intent = Intent(this, DiscoverActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-        
-        binding.navMyEvents.setOnClickListener {
-            val intent = Intent(this, MyEventsActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-        
-        binding.navNetwork.setOnClickListener {
-            // Already on Network page
-            Toast.makeText(this, "Already on Network", Toast.LENGTH_SHORT).show()
-        }
-        
-        binding.navProfile.setOnClickListener {
-            val intent = Intent(this, ProfileActivity::class.java)
-            startActivity(intent)
-        }
-    }
-    
-    private fun showConnectDialog(personName: String) {
-        Toast.makeText(this, "Connection request sent to $personName", Toast.LENGTH_LONG).show()
-    }
-    
-    private fun showMessageDialog(personName: String) {
-        Toast.makeText(this, "Opening chat with $personName", Toast.LENGTH_SHORT).show()
+        BottomNavigationHelper.setupBottomNavigation(
+            activity = this,
+            navHome = binding.navHome,
+            navDiscover = binding.navDiscover,
+            navMyEvents = binding.navMyEvents,
+            navNetwork = binding.navNetwork,
+            navProfile = binding.navProfile,
+            currentActivity = "network"
+        )
     }
 }

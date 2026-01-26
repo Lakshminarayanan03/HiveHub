@@ -27,21 +27,35 @@
                 android:gravity="center_vertical"
                 android:layout_marginBottom="24dp">
 
-                <!-- App Logo/Icon -->
-                <TextView
+                <!-- Dashboard Image -->
+                <ImageView
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:text="H"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/white"
-                    android:background="@color/primary_blue"
-                    android:gravity="center" />
+                    android:src="@drawable/ic_organizer_dashboard"
+                    android:layout_marginEnd="12dp" />
 
-                <View
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Organizer Dashboard"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Manage your events"
+                        android:textSize="14sp"
+                        android:textColor="@color/medium_gray" />
+
+                </LinearLayout>
 
                 <!-- Notification Icon -->
                 <ImageView
@@ -49,7 +63,20 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@android:drawable/ic_popup_reminder"
-                    android:contentDescription="Notifications" />
+                    android:contentDescription="Notifications"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/tvLogout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Logout"
+                    android:textColor="@color/primary_blue"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:padding="8dp"
+                    android:clickable="true"
+                    android:focusable="true" />
 
             </LinearLayout>
 
@@ -101,9 +128,10 @@
                                 android:layout_marginBottom="8dp" />
 
                             <TextView
+                                android:id="@+id/tvTotalEvents"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="25"
+                                android:text="0"
                                 android:textSize="28sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/black"
@@ -144,9 +172,10 @@
                                 android:layout_marginBottom="8dp" />
 
                             <TextView
+                                android:id="@+id/tvTotalRegistrations"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="345"
+                                android:text="0"
                                 android:textSize="28sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/black"
@@ -195,9 +224,10 @@
                                 android:layout_marginBottom="8dp" />
 
                             <TextView
+                                android:id="@+id/tvTotalRevenue"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="$1,250.00"
+                                android:text="$0.00"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/black"
@@ -238,9 +268,10 @@
                                 android:layout_marginBottom="8dp" />
 
                             <TextView
+                                android:id="@+id/tvTotalAnnouncements"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="12"
+                                android:text="0"
                                 android:textSize="28sp"
                                 android:textStyle="bold"
                                 android:textColor="@color/black"
@@ -482,218 +513,12 @@
 
             </LinearLayout>
 
-            <!-- Upcoming Events List -->
-            <LinearLayout
+            <!-- Upcoming Events RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvUpcomingEvents"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginBottom="16dp">
-
-                <!-- Event 1 -->
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/cvEvent1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="@color/light_gray"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <!-- Event Image -->
-                        <TextView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:text="🎪"
-                            android:textSize="40sp"
-                            android:gravity="center"
-                            android:background="@color/white"
-                            android:layout_marginEnd="12dp" />
-
-                        <!-- Event Details -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Annual Tech Summit"
-                                android:textSize="16sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Fri, Oct 27, University"
-                                android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
-
-                        </LinearLayout>
-
-                        <!-- Status Badge -->
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Upcoming"
-                            android:textSize="12sp"
-                            android:textColor="@color/primary_blue"
-                            android:background="@color/white"
-                            android:padding="6dp"
-                            android:layout_gravity="center_vertical" />
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-
-                <!-- Event 2 -->
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/cvEvent2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="@color/light_gray"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <!-- Event Image -->
-                        <TextView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:text="💼"
-                            android:textSize="40sp"
-                            android:gravity="center"
-                            android:background="@color/white"
-                            android:layout_marginEnd="12dp" />
-
-                        <!-- Event Details -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Digital Marketing Workshop"
-                                android:textSize="16sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sat, Nov 11, Business"
-                                android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
-
-                        </LinearLayout>
-
-                        <!-- Status Badge -->
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Upcoming"
-                            android:textSize="12sp"
-                            android:textColor="@color/primary_blue"
-                            android:background="@color/white"
-                            android:padding="6dp"
-                            android:layout_gravity="center_vertical" />
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-
-                <!-- Event 3 -->
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/cvEvent3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
-                    app:cardBackgroundColor="@color/light_gray"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:padding="12dp">
-
-                        <!-- Event Image -->
-                        <TextView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:text="🌱"
-                            android:textSize="40sp"
-                            android:gravity="center"
-                            android:background="@color/white"
-                            android:layout_marginEnd="12dp" />
-
-                        <!-- Event Details -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sustainability Conference"
-                                android:textSize="16sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/black"
-                                android:layout_marginBottom="4dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sun, Dec 3, Campus Green"
-                                android:textSize="12sp"
-                                android:textColor="@color/medium_gray" />
-
-                        </LinearLayout>
-
-                        <!-- Status Badge -->
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Upcoming"
-                            android:textSize="12sp"
-                            android:textColor="@color/primary_blue"
-                            android:background="@color/white"
-                            android:padding="6dp"
-                            android:layout_gravity="center_vertical" />
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-
-            </LinearLayout>
+                android:layout_marginBottom="16dp" />
 
         </LinearLayout>
 

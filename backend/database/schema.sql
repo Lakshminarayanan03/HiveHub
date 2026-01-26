@@ -49,6 +49,7 @@ CREATE TABLE events (
     category VARCHAR(100),
     event_type ENUM('fest', 'workshop', 'seminar', 'competition', 'cultural', 'technical', 'sports') NOT NULL,
     location VARCHAR(255),
+    fee DECIMAL(10,2) DEFAULT 0.00,
     venue_details TEXT,
     event_date DATETIME NOT NULL,
     end_date DATETIME,
@@ -205,3 +206,11 @@ INSERT INTO system_settings (setting_key, setting_value, setting_type, descripti
 ('registration_buffer_hours', '24', 'number', 'Hours before event when registration closes', true);
 
 -- Test password for all users: password123
+
+-- Insert sample events with fees for testing
+INSERT INTO events (title, description, organizer_id, category, event_type, location, fee, event_date, status, created_at) VALUES
+('Tech Conference 2026', 'Annual technology conference featuring latest trends in AI and Web Development', 2, 'technical', 'seminar', 'Main Auditorium', 75.00, '2026-03-15 10:00:00', 'approved', NOW()),
+('Cultural Fest 2026', 'Celebrate diversity with music, dance, and art performances', 2, 'cultural', 'fest', 'Campus Ground', 50.00, '2026-02-20 18:00:00', 'approved', NOW()),
+('Web Development Workshop', 'Hands-on workshop covering React, Node.js, and modern web technologies', 2, 'technical', 'workshop', 'Computer Lab 1', 100.00, '2026-02-10 14:00:00', 'approved', NOW()),
+('Sports Championship', 'Inter-college sports competition with multiple events', 2, 'sports', 'competition', 'Sports Complex', 25.00, '2026-04-05 09:00:00', 'pending', NOW()),
+('Free Coding Bootcamp', 'Introduction to programming - completely free for students', 2, 'technical', 'workshop', 'Computer Lab 2', 0.00, '2026-01-30 10:00:00', 'approved', NOW());

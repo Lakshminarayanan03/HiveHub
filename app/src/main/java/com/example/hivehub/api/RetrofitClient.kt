@@ -10,7 +10,8 @@ object RetrofitClient {
     private const val BASE_URL = "http://10.0.2.2/hivehub-backend/"
 
     private val logging = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
+        // Use HEADERS only to avoid logging request/response bodies which might contain sensitive data
+        level = HttpLoggingInterceptor.Level.HEADERS
     }
 
     private val client = OkHttpClient.Builder()

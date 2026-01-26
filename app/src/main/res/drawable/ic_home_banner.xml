@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="300dp"
+    android:height="120dp"
+    android:viewportWidth="300"
+    android:viewportHeight="120">
+    
+    <!-- Background gradient -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M0,0h300v120h-300z" />
+    
+    <!-- Decorative elements -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M20,20h260v8h-260z" />
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M30,40h240v6h-240z" />
+    
+    <!-- Event icons -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M50,60m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M100,60m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M150,60m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M200,60m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <path
+        android:fillColor="#607D8B"
+        android:pathData="M250,60m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    
+    <!-- Bottom decoration -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M0,100h300v20h-300z" />
+</vector>

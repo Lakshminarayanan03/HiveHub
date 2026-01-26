@@ -27,34 +27,42 @@
                 android:padding="16dp"
                 android:background="@color/white">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🏠"
-                    android:textSize="24sp"
-                    android:background="@color/primary_blue"
-                    android:padding="4dp" />
+                <!-- Profile Image -->
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_profile_placeholder"
+                    android:layout_marginEnd="12dp" />
 
-                <View
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Welcome back!"
+                        android:textSize="14sp"
+                        android:textColor="@color/medium_gray" />
+
+                    <TextView
+                        android:id="@+id/tvUserName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="John Student"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/black" />
+
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/ivSettings"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="⚙️"
-                    android:textSize="20sp"
-                    android:layout_marginEnd="16dp"
-                    android:clickable="true"
-                    android:padding="8dp" />
-
-                <TextView
-                    android:id="@+id/ivNotifications"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🔔"
                     android:textSize="20sp"
                     android:clickable="true"
                     android:padding="8dp" />
@@ -77,11 +85,10 @@
                     android:padding="16dp"
                     android:gravity="center_vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="📢"
-                        android:textSize="20sp"
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/ic_home_banner"
                         android:layout_marginEnd="12dp" />
 
                     <LinearLayout
@@ -107,9 +114,8 @@
 
                     </LinearLayout>
 
-
                     <TextView
-                        android:id="@+id/tvBannerViewAll"
+                        android:id="@+id/tvViewAll"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="View All"
@@ -178,7 +184,9 @@
                     app:cardCornerRadius="16dp"
                     app:cardElevation="4dp"
                     android:backgroundTint="@color/primary_blue"
-                    android:clickable="true">
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackground">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -195,10 +203,9 @@
                             android:layout_marginBottom="8dp" />
 
                         <TextView
-                            android:id="@+id/tvMyEventsCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="0"
+                            android:text="My Events"
                             android:textColor="@color/white"
                             android:textSize="14sp"
                             android:textStyle="bold"
@@ -259,192 +266,14 @@
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Events Horizontal Scroll -->
-            <HorizontalScrollView
+            <!-- Events RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvUpcomingEvents"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp">
-
-                <LinearLayout
-                    android:id="@+id/llUpcomingEventsContainer"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp">
-
-                    <!-- Hardcoded cards will be replaced/appended to by code -->
-
-                    <!-- Event Card 1 -->
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="280dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="16dp"
-                        app:cardCornerRadius="12dp"
-                        app:cardElevation="4dp"
-                        android:backgroundTint="@color/white">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <!-- Event Image Placeholder -->
-                            <FrameLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="160dp">
-
-                                <View
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="@color/medium_gray" />
-
-                                <!-- Attendees Badge -->
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="bottom|start"
-                                    android:layout_margin="12dp"
-                                    android:background="@color/black"
-                                    android:paddingHorizontal="8dp"
-                                    android:paddingVertical="4dp"
-                                    android:text="120 attendees"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp" />
-
-                                <!-- Free Badge -->
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="top|end"
-                                    android:layout_margin="12dp"
-                                    android:background="@color/primary_blue"
-                                    android:paddingHorizontal="8dp"
-                                    android:paddingVertical="4dp"
-                                    android:text="Free"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp"
-                                    android:textStyle="bold" />
-
-                            </FrameLayout>
-
-                            <!-- Event Details -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:padding="16dp">
-
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="Annual Tech Fest 2024: Innovate &amp; Create"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold"
-                                    android:textColor="@color/black"
-                                    android:maxLines="2"
-                                    android:layout_marginBottom="8dp" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="📅 Sat, Apr 20, 2024"
-                                    android:textSize="14sp"
-                                    android:textColor="@color/medium_gray"
-                                    android:layout_marginBottom="4dp" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="📍 University Auditorium"
-                                    android:textSize="14sp"
-                                    android:textColor="@color/medium_gray" />
-
-                            </LinearLayout>
-
-                        </LinearLayout>
-
-                    </androidx.cardview.widget.CardView>
-
-                    <!-- Event Card 2 -->
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="280dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="16dp"
-                        app:cardCornerRadius="12dp"
-                        app:cardElevation="4dp"
-                        android:backgroundTint="@color/white">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <!-- Event Image Placeholder -->
-                            <FrameLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="160dp">
-
-                                <View
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:background="@color/medium_gray" />
-
-                                <!-- Attendees Badge -->
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="bottom|start"
-                                    android:layout_margin="12dp"
-                                    android:background="@color/black"
-                                    android:paddingHorizontal="8dp"
-                                    android:paddingVertical="4dp"
-                                    android:text="55 attendees"
-                                    android:textColor="@color/white"
-                                    android:textSize="12sp" />
-
-                            </FrameLayout>
-
-                            <!-- Event Details -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:padding="16dp">
-
-                                <TextView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:text="Modern Art Exhibition"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold"
-                                    android:textColor="@color/black"
-                                    android:maxLines="2"
-                                    android:layout_marginBottom="8dp" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="📅 Fri, Apr 25, 2024"
-                                    android:textSize="14sp"
-                                    android:textColor="@color/medium_gray"
-                                    android:layout_marginBottom="4dp" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="📍 Campus Gallery"
-                                    android:textSize="14sp"
-                                    android:textColor="@color/medium_gray" />
-
-                            </LinearLayout>
-
-                        </LinearLayout>
-
-                    </androidx.cardview.widget.CardView>
-
-                </LinearLayout>
-
-            </HorizontalScrollView>
+                android:layout_marginBottom="24dp"
+                android:paddingHorizontal="16dp"
+                android:clipToPadding="false" />
 
             <!-- Explore More Section -->
             <TextView

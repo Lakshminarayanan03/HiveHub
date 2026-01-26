@@ -1,7 +1,6 @@
 package com.example.hivehub.student
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.hivehub.R
 import com.example.hivehub.databinding.ActivityHelpSupportBinding
@@ -37,10 +36,10 @@ class HelpSupportActivity : AppCompatActivity() {
         binding.btnSubmitFeedback.setOnClickListener {
             val feedback = binding.etFeedback.text.toString().trim()
             if (feedback.isNotEmpty()) {
-                Toast.makeText(this, "Thank you for your feedback! Rating: $currentRating stars", Toast.LENGTH_LONG).show()
+                android.util.Log.d("HelpSupportActivity", "Feedback submitted: $currentRating stars")
                 binding.etFeedback.text.clear()
             } else {
-                Toast.makeText(this, "Please enter your feedback", Toast.LENGTH_SHORT).show()
+                android.util.Log.d("HelpSupportActivity", "Empty feedback")
             }
         }
         
@@ -50,11 +49,11 @@ class HelpSupportActivity : AppCompatActivity() {
             val message = binding.etMessage.text.toString().trim()
             
             if (subject.isNotEmpty() && message.isNotEmpty()) {
-                Toast.makeText(this, "Support message sent! We'll get back to you soon.", Toast.LENGTH_LONG).show()
+                android.util.Log.d("HelpSupportActivity", "Support message sent")
                 binding.etSubject.text.clear()
                 binding.etMessage.text.clear()
             } else {
-                Toast.makeText(this, "Please fill in both subject and message", Toast.LENGTH_SHORT).show()
+                android.util.Log.d("HelpSupportActivity", "Empty subject or message")
             }
         }
         
@@ -106,10 +105,10 @@ class HelpSupportActivity : AppCompatActivity() {
         if (rating >= 4) binding.star4.text = "⭐"
         if (rating >= 5) binding.star5.text = "⭐"
         
-        Toast.makeText(this, "Rated $rating stars", Toast.LENGTH_SHORT).show()
+        android.util.Log.d("HelpSupportActivity", "Rated $rating stars")
     }
     
     private fun showFAQAnswer(answer: String) {
-        Toast.makeText(this, answer, Toast.LENGTH_LONG).show()
+        android.util.Log.d("HelpSupportActivity", "FAQ answer: $answer")
     }
 }

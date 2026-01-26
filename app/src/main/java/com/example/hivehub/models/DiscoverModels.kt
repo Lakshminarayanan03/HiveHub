@@ -18,8 +18,11 @@ data class DiscoverEvent(
     val title: String,
     @SerializedName("short_description") val shortDescription: String,
     @SerializedName("event_date") val eventDate: String,
+    @SerializedName("formatted_date") val formattedDate: String? = null,
     val venue: String,
     @SerializedName("organizer_name") val organizerName: String,
     val fee: Double,
-    val category: String
+    val category: String,
+    @SerializedName("current_participants") val currentParticipants: Int,
+    @SerializedName("max_participants") val maxParticipants: Int?
 )

@@ -61,8 +61,9 @@ try {
             title,
             event_date,
             location as venue,
-            NULL as image_url,
-            category
+            category,
+            fee,
+            current_participants
         FROM events 
         WHERE status = 'approved' 
         AND event_date >= CURDATE()
@@ -78,6 +79,8 @@ try {
         $event['event_id'] = (int)$event['event_id'];
         $event['event_date'] = date('Y-m-d H:i:s', strtotime($event['event_date']));
         $event['formatted_date'] = date('M d, Y', strtotime($event['event_date']));
+        $event['fee'] = (float)($event['fee'] ?? 0.00);
+        $event['current_participants'] = (int)($event['current_participants'] ?? 0);
     }
     
     // Get user's registration count for dashboard stats

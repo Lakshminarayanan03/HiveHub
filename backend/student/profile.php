@@ -59,11 +59,13 @@ try {
         // Fetch user details from users table
         $stmt = $db->prepare("
             SELECT 
+                first_name,
+                last_name,
                 CONCAT(first_name, ' ', last_name) as name,
                 email,
                 college_name as college,
-                phone,
                 department,
+                phone,
                 year_of_study,
                 role
             FROM users 
@@ -88,11 +90,13 @@ try {
         // Prepare response data
         $profileData = [
             'name' => $userDetails['name'],
+            'first_name' => $userDetails['first_name'],
+            'last_name' => $userDetails['last_name'],
             'email' => $userDetails['email'],
             'college' => $userDetails['college'],
-            'phone' => $userDetails['phone'],
             'department' => $userDetails['department'],
-            'year_of_study' => (int)$userDetails['year_of_study'],
+            'phone' => $userDetails['phone'],
+            'year_of_study' => $userDetails['year_of_study'] ? (int)$userDetails['year_of_study'] : null,
             'role' => $userDetails['role'],
             'total_events_registered' => (int)$eventCount['total_events_registered']
         ];

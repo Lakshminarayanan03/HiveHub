@@ -1,19 +1,15 @@
 package com.example.hivehub.student
 
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.hivehub.R
 import com.example.hivehub.databinding.ActivityDiscoverBinding
-
-import android.view.LayoutInflater
-import android.view.View
-import android.widget.LinearLayout
-import android.widget.TextView
+import com.example.hivehub.SettingsActivity
+import com.example.hivehub.R
+import com.example.hivehub.utils.BottomNavigationHelper
 import com.example.hivehub.api.RetrofitClient
-import com.example.hivehub.auth.LoginActivity
-import com.example.hivehub.models.DiscoverEvent
 import com.example.hivehub.models.DiscoverResponse
 import retrofit2.Call
 import retrofit2.Callback
@@ -22,145 +18,172 @@ import retrofit2.Response
 class DiscoverActivity : AppCompatActivity() {
     
     private lateinit var binding: ActivityDiscoverBinding
-    private var currentCategory: String? = null
+    private lateinit var sharedPreferences: SharedPreferences
+    private var selectedCategory: String? = null
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDiscoverBinding.inflate(layoutInflater)
         setContentView(binding.root)
         
+        sharedPreferences = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
+        
         setupClickListeners()
-        fetchEvents()
+        loadEvents()
     }
-
-    private fun fetchEvents(category: String? = null) {
-        val sharedPref = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
-        val token = sharedPref.getString("AUTH_TOKEN", null)
-
+    
+    private fun loadEvents(category: String? = null, search: String? = null) {
+        val token = com.example.hivehub.utils.SecurityUtils.getToken(this)
         if (token == null) {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
+            android.util.Log.e("DiscoverActivity", "No auth token found")
             return
         }
-
-        RetrofitClient.instance.getEvents("Bearer $token", category).enqueue(object : Callback<DiscoverResponse> {
+        
+        android.util.Log.d("DiscoverActivity", "Making API call to discover events with token: $token")
+        
+        RetrofitClient.instance.getEvents("Bearer $token", category, search).enqueue(object : Callback<DiscoverResponse> {
             override fun onResponse(call: Call<DiscoverResponse>, response: Response<DiscoverResponse>) {
+                android.util.Log.d("DiscoverActivity", "API Response received: ${response.code()}")
                 if (response.isSuccessful) {
-                    val events = response.body()?.data?.events ?: emptyList()
-                    updateUI(events)
+                    val discoverResponse = response.body()
+                    android.util.Log.d("DiscoverActivity", "Response body: $discoverResponse")
+                    if (discoverResponse?.success == true) {
+                        updateEventsUI(discoverResponse)
+                    } else {
+                        android.util.Log.e("DiscoverActivity", "API returned success=false: ${discoverResponse?.message}")
+                    }
                 } else {
-                    Toast.makeText(this@DiscoverActivity, "Failed to load events", Toast.LENGTH_SHORT).show()
+                    android.util.Log.e("DiscoverActivity", "API Error: ${response.code()} - ${response.message()}")
                 }
             }
-
+            
             override fun onFailure(call: Call<DiscoverResponse>, t: Throwable) {
-                Toast.makeText(this@DiscoverActivity, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
+                android.util.Log.e("DiscoverActivity", "Network error: ${t.message}")
             }
         })
     }
-
-    private fun updateUI(events: List<DiscoverEvent>) {
-        binding.llEventsGridContainer.removeAllViews()
-        val inflater = LayoutInflater.from(this)
-        
-        // Create rows of 2 cards each
-        var currentRow: LinearLayout? = null
-        
-        for ((index, event) in events.withIndex()) {
-            if (index % 2 == 0) {
-                // Start a new row
-                currentRow = LinearLayout(this).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    val params = LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                    )
-                    params.setMargins(0, 0, 0, 16) // Bottom margin for the row
-                    layoutParams = params
+    
+    private fun updateEventsUI(discoverResponse: DiscoverResponse) {
+        discoverResponse.data?.let { data ->
+            android.util.Log.d("DiscoverActivity", "Total events found: ${data.totalEvents}")
+            android.util.Log.d("DiscoverActivity", "Updating UI with events data")
+            
+            // Update the first event card with real data if events exist
+            if (data.events.isNotEmpty()) {
+                val firstEvent = data.events[0]
+                try {
+                    val eventTitle1 = findViewById<android.widget.TextView>(com.example.hivehub.R.id.tvEventTitle1)
+                    val eventDate1 = findViewById<android.widget.TextView>(com.example.hivehub.R.id.tvEventDate1)
+                    val eventVenue1 = findViewById<android.widget.TextView>(com.example.hivehub.R.id.tvEventVenue1)
+                    val btnViewDetails1 = findViewById<android.widget.TextView>(com.example.hivehub.R.id.btnViewDetails1)
+                    
+                    eventTitle1?.text = firstEvent.title
+                    eventDate1?.text = "📅 ${firstEvent.formattedDate ?: firstEvent.eventDate.substring(0, 10)}"
+                    eventVenue1?.text = "📍 ${firstEvent.venue}"
+                    
+                    // Set click listener for the first event
+                    btnViewDetails1?.setOnClickListener {
+                        val intent = Intent(this@DiscoverActivity, EventDetailsActivity::class.java)
+                        intent.putExtra("event_id", firstEvent.eventId)
+                        startActivity(intent)
+                    }
+                    
+                    android.util.Log.d("DiscoverActivity", "Updated first event card with: ${firstEvent.title}")
+                } catch (e: Exception) {
+                    android.util.Log.e("DiscoverActivity", "Error updating first event card: ${e.message}")
                 }
-                binding.llEventsGridContainer.addView(currentRow)
             }
             
-            val eventView = inflater.inflate(R.layout.item_event_card_small, currentRow, false)
-            
-            // Adjust margins for left/right cards
-            val params = eventView.layoutParams as LinearLayout.LayoutParams
-            if (index % 2 == 0) {
-                params.setMargins(0, 0, 8, 0)
-            } else {
-                params.setMargins(8, 0, 0, 0)
+            data.events.forEach { event ->
+                android.util.Log.d("DiscoverActivity", "Event: ${event.title}")
+                android.util.Log.d("DiscoverActivity", "  Date: ${event.eventDate}")
+                android.util.Log.d("DiscoverActivity", "  Venue: ${event.venue}")
+                android.util.Log.d("DiscoverActivity", "  Fee: $${event.fee}")
+                android.util.Log.d("DiscoverActivity", "  Organizer: ${event.organizerName}")
+                android.util.Log.d("DiscoverActivity", "  Participants: ${event.currentParticipants}/${event.maxParticipants ?: "unlimited"}")
             }
-            eventView.layoutParams = params
-            
-            eventView.findViewById<TextView>(R.id.tvTitle).text = event.title
-            eventView.findViewById<TextView>(R.id.tvDate).text = "📅 ${event.eventDate}" // Format date if needed
-            eventView.findViewById<TextView>(R.id.tvVenue).text = "📍 ${event.venue}"
-            
-            eventView.findViewById<TextView>(R.id.btnViewDetails).setOnClickListener {
-                val intent = Intent(this, EventDetailsActivity::class.java)
-                intent.putExtra("EVENT_ID", event.eventId)
-                startActivity(intent)
-            }
-            
-            currentRow?.addView(eventView)
-        }
-        
-        // Add a dummy card if odd number of events to maintain alignment (optional)
-        if (events.size % 2 != 0 && currentRow != null) {
-            val dummyView = View(this).apply {
-                layoutParams = LinearLayout.LayoutParams(0, 1).apply { weight = 1f }
-            }
-            currentRow.addView(dummyView)
+            android.util.Log.d("DiscoverActivity", "Loaded ${data.totalEvents} events from database")
         }
     }
     
     private fun setupClickListeners() {
         // Back button
-        binding.btnBack.setOnClickListener {
-            finish()
+        try {
+            binding.btnBack?.setOnClickListener {
+                finish()
+            }
+        } catch (e: Exception) {
+            // Back button might not exist
         }
         
-        // Categories
-        binding.tabCultural.setOnClickListener { selectTab("Cultural") }
-        binding.tabTechnical.setOnClickListener { selectTab("Technical") }
-        binding.tabSports.setOnClickListener { selectTab("Sports") }
-        binding.tabAcademics.setOnClickListener { selectTab("Academics") }
+        // Settings button
+        try {
+            findViewById<android.widget.TextView>(R.id.btnSettings)?.setOnClickListener {
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            }
+        } catch (e: Exception) {
+            // Settings button might not exist
+        }
         
+        // All Filters button
+        try {
+            binding.btnAllFilters?.setOnClickListener {
+                android.util.Log.d("DiscoverActivity", "All Filters clicked")
+            }
+        } catch (e: Exception) {
+            // All filters button might not exist
+        }
+        
+        // Category tabs
+        try {
+            binding.tabCultural?.setOnClickListener {
+                selectTab("cultural")
+            }
+        } catch (e: Exception) {
+            // Cultural tab might not exist
+        }
+        
+        try {
+            binding.tabTechnical?.setOnClickListener {
+                selectTab("technical")
+            }
+        } catch (e: Exception) {
+            // Technical tab might not exist
+        }
+        
+        try {
+            binding.tabSports?.setOnClickListener {
+                selectTab("sports")
+            }
+        } catch (e: Exception) {
+            // Sports tab might not exist
+        }
+
         // Bottom Navigation
-        binding.navHome.setOnClickListener {
-            startActivity(Intent(this, HomeActivity::class.java))
-            finish()
-        }
-        binding.navMyEvents.setOnClickListener {
-            startActivity(Intent(this, MyEventsActivity::class.java))
-            finish()
-        }
-        binding.navProfile.setOnClickListener {
-            startActivity(Intent(this, ProfileActivity::class.java))
-            finish()
-        }
+        setupBottomNavigation()
+        
+        // Initialization complete
+        android.util.Log.d("DiscoverActivity", "Discover Events initialized")
+    }
+
+    private fun setupBottomNavigation() {
+        BottomNavigationHelper.setupBottomNavigation(
+            activity = this,
+            navHome = binding.navHome,
+            navDiscover = binding.navDiscover,
+            navMyEvents = binding.navMyEvents,
+            navNetwork = binding.navNetwork,
+            navProfile = binding.navProfile,
+            currentActivity = "discover"
+        )
     }
     
-    private fun selectTab(tabName: String) {
-        // Simple visual feedback and refresh data
-        currentCategory = tabName.lowercase()
-        fetchEvents(currentCategory)
+    private fun selectTab(category: String) {
+        selectedCategory = category
+        android.util.Log.d("DiscoverActivity", "Selected category: $category")
         
-        // Reset and highlight labels (simplified version of your original)
-        val tabs = listOf(binding.tabCultural, binding.tabTechnical, binding.tabSports, binding.tabAcademics)
-        for (tab in tabs) {
-            tab.setBackgroundColor(getColor(R.color.light_gray))
-            tab.setTextColor(getColor(R.color.black))
-        }
-        
-        val selected = when(tabName) {
-            "Cultural" -> binding.tabCultural
-            "Technical" -> binding.tabTechnical
-            "Sports" -> binding.tabSports
-            else -> binding.tabAcademics
-        }
-        selected.setBackgroundColor(getColor(R.color.primary_blue))
-        selected.setTextColor(getColor(R.color.white))
+        // Reload events with the selected category
+        loadEvents(category = category)
     }
 }

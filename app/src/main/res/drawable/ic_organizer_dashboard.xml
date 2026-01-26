@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="80dp"
+    android:viewportWidth="120"
+    android:viewportHeight="80">
+    
+    <!-- Background -->
+    <path
+        android:fillColor="#E8F5E8"
+        android:pathData="M0,0h120v80h-120z" />
+    
+    <!-- Dashboard elements -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M20,20h25v15h-25z" />
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M55,20h25v15h-25z" />
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M90,20h25v15h-25z" />
+    
+    <!-- Chart representation -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M20,45h8v20h-8z" />
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M35,50h8v15h-8z" />
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M50,40h8v25h-8z" />
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M65,48h8v17h-8z" />
+    
+    <!-- Event icons -->
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M85,45m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path
+        android:fillColor="#607D8B"
+        android:pathData="M100,55m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+</vector>

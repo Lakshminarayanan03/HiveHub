@@ -28,4 +28,5 @@
     <color name="background_blue">#2196F3</color>
     <color name="light_blue_banner">#E3F2FD</color>
     <color name="attendees_badge">#424242</color>
+    <color name="chart_green">#4CAF50</color>
 </resources>
