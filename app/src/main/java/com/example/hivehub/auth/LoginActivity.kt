@@ -13,6 +13,13 @@ import com.example.hivehub.student.HomeActivity
 import com.example.hivehub.organizer.OrganizerHomeActivity
 import com.example.hivehub.admin.AdminHomeActivity
 
+import com.example.hivehub.api.RetrofitClient
+import com.example.hivehub.models.LoginRequest
+import com.example.hivehub.models.LoginResponse
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+
 class LoginActivity : AppCompatActivity() {
     
     private lateinit var binding: ActivityLoginBinding
@@ -99,35 +106,80 @@ class LoginActivity : AppCompatActivity() {
     }
     
     private fun performLogin(email: String, password: String, role: String) {
-        // TODO: Implement actual authentication with backend
-        // For now, just show success message and navigate based on role
+        // Show loading state
+        binding.pbLogin.visibility = View.VISIBLE
+        binding.btnLogin.isEnabled = false
         
-        Toast.makeText(this, "Login successful as $role!", Toast.LENGTH_SHORT).show()
+        val loginRequest = LoginRequest(email, password)
         
-        // Route user based on selected role
-        when (role) {
-            getString(R.string.role_student) -> {
-                // Navigate to Student home screen
-                val intent = Intent(this, HomeActivity::class.java)
-                intent.putExtra("USER_ROLE", "STUDENT")
-                startActivity(intent)
-                finish()
+        RetrofitClient.instance.login(loginRequest).enqueue(object : Callback<LoginResponse> {
+            override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
+                binding.pbLogin.visibility = View.GONE
+                binding.btnLogin.isEnabled = true
+                
+                if (response.isSuccessful) {
+                    val loginResponse = response.body()
+                    if (loginResponse != null && loginResponse.data != null) {
+                        val user = loginResponse.data.user
+                        
+                        // Check if selected role matches database role
+                        // Note: Database uses lowercase 'student', 'organizer', 'admin'
+                        val dbRole = user.role.lowercase()
+                        val selectedRoleLower = role.lowercase()
+                        
+                        // Simple check - in production you might want more robust mapping
+                        if (dbRole.contains("student") && selectedRoleLower.contains("student") ||
+                            dbRole.contains("organizer") && selectedRoleLower.contains("organizer") ||
+                            dbRole.contains("admin") && selectedRoleLower.contains("admin")) {
+                            
+                            handleLoginSuccess(user.role, loginResponse.data.token)
+                        } else {
+                            Toast.makeText(this@LoginActivity, "Invalid role for this account", Toast.LENGTH_SHORT).show()
+                        }
+                    } else {
+                        Toast.makeText(this@LoginActivity, loginResponse?.message ?: "Login failed", Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    Toast.makeText(this@LoginActivity, "Error: ${response.code()}", Toast.LENGTH_SHORT).show()
+                }
             }
-            getString(R.string.role_organizer) -> {
-                // Navigate to Organizer dashboard
-                val intent = Intent(this, OrganizerHomeActivity::class.java)
-                intent.putExtra("USER_ROLE", "ORGANIZER")
-                startActivity(intent)
-                finish()
+            
+            override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
+                binding.pbLogin.visibility = View.GONE
+                binding.btnLogin.isEnabled = true
+                Toast.makeText(this@LoginActivity, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
             }
-            getString(R.string.role_administrator) -> {
-                // Navigate to Admin dashboard
-                val intent = Intent(this, AdminHomeActivity::class.java)
-                intent.putExtra("USER_ROLE", "ADMINISTRATOR")
-                startActivity(intent)
-                finish()
-                Toast.makeText(this, getString(R.string.admin_note), Toast.LENGTH_LONG).show()
+        })
+    }
+    
+    private fun handleLoginSuccess(dbRole: String, token: String) {
+        // Save token for future authenticated requests
+        val sharedPref = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
+        with(sharedPref.edit()) {
+            putString("AUTH_TOKEN", token)
+            apply()
+        }
+
+        Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
+        
+        val intent = when (dbRole.lowercase()) {
+            "student" -> Intent(this, HomeActivity::class.java).apply {
+                putExtra("USER_ROLE", "STUDENT")
             }
+            "organizer" -> Intent(this, OrganizerHomeActivity::class.java).apply {
+                putExtra("USER_ROLE", "ORGANIZER")
+            }
+            "admin" -> Intent(this, AdminHomeActivity::class.java).apply {
+                putExtra("USER_ROLE", "ADMINISTRATOR")
+            }
+            else -> null
+        }
+        
+        intent?.let {
+            startActivity(it)
+            finish()
+        } ?: run {
+            Toast.makeText(this, "Unknown role: $dbRole", Toast.LENGTH_SHORT).show()
         }
     }
 }

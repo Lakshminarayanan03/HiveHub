@@ -90,6 +90,7 @@
 
                     <!-- Name -->
                     <TextView
+                        android:id="@+id/tvProfileName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Alex Johnson"
@@ -100,6 +101,7 @@
 
                     <!-- Description -->
                     <TextView
+                        android:id="@+id/tvProfileDescription"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Computer Science Student | Event Enthusiast at State University"
@@ -142,6 +144,7 @@
                     android:gravity="center">
 
                     <TextView
+                        android:id="@+id/tvEventsAttendedCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="12"
@@ -251,6 +254,7 @@
                             android:textColor="@color/medium_gray" />
 
                         <TextView
+                            android:id="@+id/tvProfileCollege"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="State University"
@@ -275,6 +279,7 @@
                             android:textColor="@color/medium_gray" />
 
                         <TextView
+                            android:id="@+id/tvProfileMajor"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Computer Science"
@@ -299,6 +304,7 @@
                             android:textColor="@color/medium_gray" />
 
                         <TextView
+                            android:id="@+id/tvProfileEmail"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="alex.johnson@example.com"
@@ -323,6 +329,7 @@
                             android:textColor="@color/medium_gray" />
 
                         <TextView
+                            android:id="@+id/tvProfilePhone"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="+1 555 123-4567"

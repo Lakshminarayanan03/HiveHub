@@ -107,8 +107,9 @@
 
                     </LinearLayout>
 
+
                     <TextView
-                        android:id="@+id/tvViewAll"
+                        android:id="@+id/tvBannerViewAll"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="View All"
@@ -194,9 +195,10 @@
                             android:layout_marginBottom="8dp" />
 
                         <TextView
+                            android:id="@+id/tvMyEventsCount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="My Events"
+                            android:text="0"
                             android:textColor="@color/white"
                             android:textSize="14sp"
                             android:textStyle="bold"
@@ -264,10 +266,13 @@
                 android:layout_marginBottom="24dp">
 
                 <LinearLayout
+                    android:id="@+id/llUpcomingEventsContainer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp">
+
+                    <!-- Hardcoded cards will be replaced/appended to by code -->
 
                     <!-- Event Card 1 -->
                     <androidx.cardview.widget.CardView

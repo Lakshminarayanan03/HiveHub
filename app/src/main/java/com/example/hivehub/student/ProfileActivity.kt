@@ -2,11 +2,17 @@ package com.example.hivehub.student
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.hivehub.R
 import com.example.hivehub.auth.LoginActivity
 import com.example.hivehub.databinding.ActivityProfileBinding
+import com.example.hivehub.api.RetrofitClient
+import com.example.hivehub.models.ProfileResponse
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class ProfileActivity : AppCompatActivity() {
     
@@ -18,6 +24,53 @@ class ProfileActivity : AppCompatActivity() {
         setContentView(binding.root)
         
         setupClickListeners()
+        fetchProfileData()
+    }
+
+    private fun fetchProfileData() {
+        val sharedPref = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("AUTH_TOKEN", null)
+
+        if (token == null) {
+            Toast.makeText(this, "Session expired, please login again", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
+            return
+        }
+
+        // Add a simple loading state? (There is no ProgressBar in layout yet, let's just use toast)
+        // Actually I should add a ProgressBar to activity_profile.xml too.
+        
+        RetrofitClient.instance.getProfile("Bearer $token").enqueue(object : Callback<ProfileResponse> {
+            override fun onResponse(call: Call<ProfileResponse>, response: Response<ProfileResponse>) {
+                if (response.isSuccessful) {
+                    val profile = response.body()?.data
+                    if (profile != null) {
+                        updateUI(profile)
+                    }
+                } else {
+                    Toast.makeText(this@ProfileActivity, "Failed to load profile", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFailure(call: Call<ProfileResponse>, t: Throwable) {
+                Toast.makeText(this@ProfileActivity, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
+    private fun updateUI(profile: com.example.hivehub.models.ProfileData) {
+        binding.tvProfileName.text = profile.name
+        binding.tvProfileEmail.text = profile.email
+        binding.tvProfileCollege.text = profile.college ?: "Not provided"
+        binding.tvProfileMajor.text = profile.department ?: "Not provided"
+        binding.tvProfilePhone.text = profile.phone ?: "Not provided"
+        
+        val description = "${profile.department ?: ""} Student | ${profile.college ?: ""}"
+        binding.tvProfileDescription.text = description
+        
+        binding.tvEventsAttendedCount.text = profile.totalEventsRegistered.toString()
     }
     
     private fun setupClickListeners() {

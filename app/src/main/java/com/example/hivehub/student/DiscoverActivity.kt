@@ -7,9 +7,22 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.hivehub.R
 import com.example.hivehub.databinding.ActivityDiscoverBinding
 
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
+import com.example.hivehub.api.RetrofitClient
+import com.example.hivehub.auth.LoginActivity
+import com.example.hivehub.models.DiscoverEvent
+import com.example.hivehub.models.DiscoverResponse
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+
 class DiscoverActivity : AppCompatActivity() {
     
     private lateinit var binding: ActivityDiscoverBinding
+    private var currentCategory: String? = null
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -17,6 +30,89 @@ class DiscoverActivity : AppCompatActivity() {
         setContentView(binding.root)
         
         setupClickListeners()
+        fetchEvents()
+    }
+
+    private fun fetchEvents(category: String? = null) {
+        val sharedPref = getSharedPreferences("HiveHubPrefs", MODE_PRIVATE)
+        val token = sharedPref.getString("AUTH_TOKEN", null)
+
+        if (token == null) {
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
+            return
+        }
+
+        RetrofitClient.instance.getEvents("Bearer $token", category).enqueue(object : Callback<DiscoverResponse> {
+            override fun onResponse(call: Call<DiscoverResponse>, response: Response<DiscoverResponse>) {
+                if (response.isSuccessful) {
+                    val events = response.body()?.data?.events ?: emptyList()
+                    updateUI(events)
+                } else {
+                    Toast.makeText(this@DiscoverActivity, "Failed to load events", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFailure(call: Call<DiscoverResponse>, t: Throwable) {
+                Toast.makeText(this@DiscoverActivity, "Network Error: ${t.message}", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
+    private fun updateUI(events: List<DiscoverEvent>) {
+        binding.llEventsGridContainer.removeAllViews()
+        val inflater = LayoutInflater.from(this)
+        
+        // Create rows of 2 cards each
+        var currentRow: LinearLayout? = null
+        
+        for ((index, event) in events.withIndex()) {
+            if (index % 2 == 0) {
+                // Start a new row
+                currentRow = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    val params = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    )
+                    params.setMargins(0, 0, 0, 16) // Bottom margin for the row
+                    layoutParams = params
+                }
+                binding.llEventsGridContainer.addView(currentRow)
+            }
+            
+            val eventView = inflater.inflate(R.layout.item_event_card_small, currentRow, false)
+            
+            // Adjust margins for left/right cards
+            val params = eventView.layoutParams as LinearLayout.LayoutParams
+            if (index % 2 == 0) {
+                params.setMargins(0, 0, 8, 0)
+            } else {
+                params.setMargins(8, 0, 0, 0)
+            }
+            eventView.layoutParams = params
+            
+            eventView.findViewById<TextView>(R.id.tvTitle).text = event.title
+            eventView.findViewById<TextView>(R.id.tvDate).text = "📅 ${event.eventDate}" // Format date if needed
+            eventView.findViewById<TextView>(R.id.tvVenue).text = "📍 ${event.venue}"
+            
+            eventView.findViewById<TextView>(R.id.btnViewDetails).setOnClickListener {
+                val intent = Intent(this, EventDetailsActivity::class.java)
+                intent.putExtra("EVENT_ID", event.eventId)
+                startActivity(intent)
+            }
+            
+            currentRow?.addView(eventView)
+        }
+        
+        // Add a dummy card if odd number of events to maintain alignment (optional)
+        if (events.size % 2 != 0 && currentRow != null) {
+            val dummyView = View(this).apply {
+                layoutParams = LinearLayout.LayoutParams(0, 1).apply { weight = 1f }
+            }
+            currentRow.addView(dummyView)
+        }
     }
     
     private fun setupClickListeners() {
@@ -25,238 +121,46 @@ class DiscoverActivity : AppCompatActivity() {
             finish()
         }
         
-        // Settings button - Temporarily commented out for build
-        // binding.btnSettings.setOnClickListener {
-        //     val intent = Intent(this, SettingsActivity::class.java)
-        //     startActivity(intent)
-        // }
+        // Categories
+        binding.tabCultural.setOnClickListener { selectTab("Cultural") }
+        binding.tabTechnical.setOnClickListener { selectTab("Technical") }
+        binding.tabSports.setOnClickListener { selectTab("Sports") }
+        binding.tabAcademics.setOnClickListener { selectTab("Academics") }
         
-        // Filter button
-        binding.btnFilter.setOnClickListener {
-            Toast.makeText(this, "Filter clicked", Toast.LENGTH_SHORT).show()
-        }
-        
-        // All Filters button
-        binding.btnAllFilters.setOnClickListener {
-            Toast.makeText(this, "All Filters clicked", Toast.LENGTH_SHORT).show()
-        }
-        
-        // Category tabs
-        binding.tabCultural.setOnClickListener {
-            selectTab("Cultural")
-        }
-        
-        binding.tabTechnical.setOnClickListener {
-            selectTab("Technical")
-        }
-        
-        binding.tabSports.setOnClickListener {
-            selectTab("Sports")
-        }
-        
-        binding.tabAcademics.setOnClickListener {
-            selectTab("Academics")
-        }
-        
-        // Time filter tabs
-        binding.timeToday.setOnClickListener {
-            selectTimeFilter("Today")
-        }
-        
-        binding.timeThisWeek.setOnClickListener {
-            selectTimeFilter("This Week")
-        }
-        
-        binding.timeFreeEvents.setOnClickListener {
-            selectTimeFilter("Free Events")
-        }
-        
-        // Bottom navigation
+        // Bottom Navigation
         binding.navHome.setOnClickListener {
-            val intent = Intent(this, HomeActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, HomeActivity::class.java))
             finish()
         }
-        
-        binding.navDiscover.setOnClickListener {
-            // Already on discover page
-            Toast.makeText(this, "Already on Discover", Toast.LENGTH_SHORT).show()
-        }
-        
         binding.navMyEvents.setOnClickListener {
-            val intent = Intent(this, MyEventsActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, MyEventsActivity::class.java))
+            finish()
         }
-        
-        binding.navNetwork.setOnClickListener {
-            val intent = Intent(this, NetworkActivity::class.java)
-            startActivity(intent)
-        }
-        
         binding.navProfile.setOnClickListener {
-            val intent = Intent(this, ProfileActivity::class.java)
-            startActivity(intent)
-        }
-        
-        // Event View Details buttons
-        binding.btnViewDetails1.setOnClickListener {
-            openEventDetails(
-                "Annual Tech Summit 2024",
-                "Saturday, April 15, 2024",
-                "University Auditorium",
-                "Join us for the annual Inter-College Tech Summit, a premier event for students to showcase their coding skills, collaborate on innovative projects, and compete for exciting prizes. This year's theme focuses on 'Sustainable Tech Solutions.' Whether you're a seasoned developer or a beginner, there's a place for you! Highlights include:\n\n• Expert-led workshops on AI, blockchain, and cloud computing\n• Networking opportunities with industry professionals\n• Free meals and snacks throughout the event\n• Final pitch session to a panel of venture capitalists",
-                "Dr. Sarah Johnson",
-                "200 people attending",
-                "9:00 AM - 6:00 PM"
-            )
-        }
-        
-        binding.btnViewDetails2.setOnClickListener {
-            openEventDetails(
-                "Global Cultures Fest: A Tapestry",
-                "Tuesday, April 18, 2024",
-                "Campus Green",
-                "Experience the rich diversity of cultures from around the world at our annual Global Cultures Festival. This vibrant celebration brings together students, faculty, and community members to share traditions, food, music, and art from different countries and regions.\n\n• Traditional performances and music\n• International food stalls\n• Cultural exhibitions and art displays\n• Interactive workshops and activities\n• Traditional costume showcase",
-                "International Student Association",
-                "500 people attending",
-                "11:00 AM - 8:00 PM"
-            )
-        }
-        
-        binding.btnViewDetails3.setOnClickListener {
-            openEventDetails(
-                "Inter-College Sports Day",
-                "Sunday, December 1, 2024",
-                "Sports Arena",
-                "Get ready for an action-packed day of athletic competition and school spirit! Our annual Inter-College Sports Day brings together teams from across the region to compete in various sports and celebrate the power of teamwork and healthy competition.\n\n• Multiple sports competitions\n• Team registration available\n• Spectator seating and refreshments\n• Awards ceremony\n• Live commentary and entertainment",
-                "Athletics Department",
-                "1000 people attending",
-                "8:00 AM - 6:00 PM"
-            )
-        }
-        
-        binding.btnViewDetails4.setOnClickListener {
-            openEventDetails(
-                "Modern Art Showcase",
-                "Sunday, December 15, 2024",
-                "Fine Arts Building",
-                "Discover the creativity and talent of our student artists at the Modern Art Showcase. This exhibition features contemporary works across various mediums, from digital art to traditional paintings, sculptures, and mixed media installations.\n\n• Student artwork exhibitions\n• Artist meet and greet sessions\n• Art workshops and demonstrations\n• Gallery tours with art professors\n• Art sales to support student programs",
-                "Fine Arts Department",
-                "300 people attending",
-                "2:00 PM - 8:00 PM"
-            )
-        }
-        
-        binding.btnViewDetails5.setOnClickListener {
-            openEventDetails(
-                "Winter Music Concert",
-                "Friday, December 20, 2024",
-                "Amphitheater",
-                "End the year on a high note with our spectacular Winter Music Concert! Featuring performances by the university choir, orchestra, jazz ensemble, and special guest artists. This magical evening celebrates the joy of music and the holiday spirit.\n\n• University choir and orchestra performances\n• Jazz ensemble special sets\n• Guest artist performances\n• Holiday music selections\n• Reception with performers after the show",
-                "Music Department",
-                "800 people attending",
-                "7:00 PM - 10:00 PM"
-            )
-        }
-        
-        binding.btnViewDetails6.setOnClickListener {
-            openEventDetails(
-                "Spring Career Fair: Connect",
-                "Monday, March 10, 2025",
-                "Convention Center",
-                "Launch your career at our comprehensive Spring Career Fair! Connect with top employers, explore internship opportunities, and take the next step in your professional journey. This event brings together students and industry leaders for meaningful networking and recruitment.\n\n• 100+ participating companies\n• On-site interviews and networking\n• Resume review sessions\n• Career counseling workshops\n• Industry-specific breakout sessions\n• Professional headshot photography",
-                "Career Services Center",
-                "2000 people attending",
-                "10:00 AM - 4:00 PM"
-            )
+            startActivity(Intent(this, ProfileActivity::class.java))
+            finish()
         }
     }
     
     private fun selectTab(tabName: String) {
-        // Reset all tabs
-        binding.tabCultural.setBackgroundColor(getColor(R.color.light_gray))
-        binding.tabCultural.setTextColor(getColor(R.color.black))
+        // Simple visual feedback and refresh data
+        currentCategory = tabName.lowercase()
+        fetchEvents(currentCategory)
         
-        binding.tabTechnical.setBackgroundColor(getColor(R.color.light_gray))
-        binding.tabTechnical.setTextColor(getColor(R.color.black))
-        
-        binding.tabSports.setBackgroundColor(getColor(R.color.light_gray))
-        binding.tabSports.setTextColor(getColor(R.color.black))
-        
-        binding.tabAcademics.setBackgroundColor(getColor(R.color.light_gray))
-        binding.tabAcademics.setTextColor(getColor(R.color.black))
-        
-        // Highlight selected tab
-        when (tabName) {
-            "Cultural" -> {
-                binding.tabCultural.setBackgroundColor(getColor(R.color.primary_blue))
-                binding.tabCultural.setTextColor(getColor(R.color.white))
-            }
-            "Technical" -> {
-                binding.tabTechnical.setBackgroundColor(getColor(R.color.primary_blue))
-                binding.tabTechnical.setTextColor(getColor(R.color.white))
-            }
-            "Sports" -> {
-                binding.tabSports.setBackgroundColor(getColor(R.color.primary_blue))
-                binding.tabSports.setTextColor(getColor(R.color.white))
-            }
-            "Academics" -> {
-                binding.tabAcademics.setBackgroundColor(getColor(R.color.primary_blue))
-                binding.tabAcademics.setTextColor(getColor(R.color.white))
-            }
+        // Reset and highlight labels (simplified version of your original)
+        val tabs = listOf(binding.tabCultural, binding.tabTechnical, binding.tabSports, binding.tabAcademics)
+        for (tab in tabs) {
+            tab.setBackgroundColor(getColor(R.color.light_gray))
+            tab.setTextColor(getColor(R.color.black))
         }
         
-        Toast.makeText(this, "$tabName selected", Toast.LENGTH_SHORT).show()
-    }
-    
-    private fun selectTimeFilter(filterName: String) {
-        // Reset all time filters
-        binding.timeToday.setBackgroundColor(getColor(R.color.light_gray))
-        binding.timeToday.setTextColor(getColor(R.color.black))
-        
-        binding.timeThisWeek.setBackgroundColor(getColor(R.color.light_gray))
-        binding.timeThisWeek.setTextColor(getColor(R.color.black))
-        
-        binding.timeFreeEvents.setBackgroundColor(getColor(R.color.light_gray))
-        binding.timeFreeEvents.setTextColor(getColor(R.color.black))
-        
-        // Highlight selected filter
-        when (filterName) {
-            "Today" -> {
-                binding.timeToday.setBackgroundColor(getColor(R.color.primary_blue))
-                binding.timeToday.setTextColor(getColor(R.color.white))
-            }
-            "This Week" -> {
-                binding.timeThisWeek.setBackgroundColor(getColor(R.color.primary_blue))
-                binding.timeThisWeek.setTextColor(getColor(R.color.white))
-            }
-            "Free Events" -> {
-                binding.timeFreeEvents.setBackgroundColor(getColor(R.color.primary_blue))
-                binding.timeFreeEvents.setTextColor(getColor(R.color.white))
-            }
+        val selected = when(tabName) {
+            "Cultural" -> binding.tabCultural
+            "Technical" -> binding.tabTechnical
+            "Sports" -> binding.tabSports
+            else -> binding.tabAcademics
         }
-        
-        Toast.makeText(this, "$filterName filter selected", Toast.LENGTH_SHORT).show()
-    }
-    
-    private fun openEventDetails(
-        title: String,
-        date: String,
-        location: String,
-        description: String,
-        organizer: String,
-        attendees: String,
-        time: String
-    ) {
-        val intent = Intent(this, EventDetailsActivity::class.java).apply {
-            putExtra("EVENT_TITLE", title)
-            putExtra("EVENT_DATE", date)
-            putExtra("EVENT_LOCATION", location)
-            putExtra("EVENT_DESCRIPTION", description)
-            putExtra("ORGANIZER_NAME", organizer)
-            putExtra("ATTENDEES_COUNT", attendees)
-            putExtra("EVENT_TIME", time)
-        }
-        startActivity(intent)
+        selected.setBackgroundColor(getColor(R.color.primary_blue))
+        selected.setTextColor(getColor(R.color.white))
     }
 }
