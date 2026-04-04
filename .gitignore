@@ -1,0 +1,32 @@
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Android
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+*.keystore
+!debug.keystore
+
+# PHP/Backend
+vendor/
+logs/
+*.log
+composer.lock
+/backend/verify_env.php
+/backend/check_db.php
+/backend/fix_db.php
+
+# Sensitive credentials - NEVER commit these
+*.json
+hivehub-backend/.env
+hivehub-backend/fix-passwords.php
+hivehub-backend/test-*.php
+
+# OS
+Thumbs.db
+.DS_Store
