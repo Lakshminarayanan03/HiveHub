@@ -9,6 +9,7 @@ build/
 local.properties
 *.iml
 .idea/
+.kotlin/
 *.keystore
 !debug.keystore
 
